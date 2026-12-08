@@ -20,6 +20,7 @@ export default function Nav() {
 
         <div className="nav-desktop" style={{display:'flex',alignItems:'center',gap:'32px'}}>
           <Link href="/" style={{fontSize:'13px',color:path==='/'?'#fff':'var(--text-muted)'}}>Festas</Link>
+          <Link href="/carnaval" style={{fontSize:'13px',fontWeight:600,color:path==='/carnaval'?'#fff':'var(--pink)'}}>Carnaval</Link>
           <Link href="/listas" style={{fontSize:'13px',color:path.startsWith('/listas')?'#fff':'var(--text-muted)'}}>Listas VIP</Link>
           <Link href="/quem-somos" style={{fontSize:'13px',color:path==='/quem-somos'?'#fff':'var(--text-muted)'}}>Quem somos</Link>
           <a href="https://curt.link/grupo-direct" target="_blank"
@@ -50,6 +51,7 @@ export default function Nav() {
           overflowY:'auto'
         }}>
           <Link href="/" onClick={()=>setOpen(false)} style={{fontSize:'17px',fontWeight:500,padding:'16px 0',borderBottom:'1px solid var(--border)',color:path==='/'?'var(--pink)':'#fff',display:'block'}}>Festas</Link>
+          <Link href="/carnaval" onClick={()=>setOpen(false)} style={{fontSize:'17px',fontWeight:600,padding:'16px 0',borderBottom:'1px solid var(--border)',color:'var(--pink)',display:'block'}}>Carnaval 2027</Link>
           <Link href="/listas" onClick={()=>setOpen(false)} style={{fontSize:'17px',fontWeight:500,padding:'16px 0',borderBottom:'1px solid var(--border)',color:path.startsWith('/listas')?'var(--pink)':'#fff',display:'block'}}>Listas VIP</Link>
           <Link href="/quem-somos" onClick={()=>setOpen(false)} style={{fontSize:'17px',fontWeight:500,padding:'16px 0',borderBottom:'1px solid var(--border)',color:path==='/quem-somos'?'var(--pink)':'#fff',display:'block'}}>Quem somos</Link>
         <a

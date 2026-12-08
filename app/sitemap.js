@@ -81,6 +81,12 @@ export default async function sitemap() {
       priority: 0.7,
     },
     {
+      url: `${baseUrl}/carnaval`,
+      lastModified: agora,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/reveillon-sao-paulo`,
       lastModified: agora,
       changeFrequency: 'weekly',
