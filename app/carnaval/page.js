@@ -24,7 +24,7 @@ const EVENTOS = [
     datas: '7, 8 e 13 de fevereiro de 2027',
     local: 'Centro Esportivo Tietê',
     endereco: 'Av. Santos Dumont, 843 — Luz, São Paulo/SP',
-    flyer: '/carnaval-cnc.webp',
+    flyer: '/carnaval-cnc.jpg',
     descricao: 'Festival com pop, pagode, axé e eletrônico no mesmo palco, em três dias de festa.',
     lineup: [
       ['Dom · 07/02', 'Ludmilla, Glória Groove, Dennis, Banda Eva'],
@@ -78,7 +78,7 @@ export default function Carnaval() {
             style={{ border: '1px solid #2a2a2a', borderRadius: 16, overflow: 'hidden', background: '#111', display: 'flex', flexDirection: 'column' }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={e.flyer} alt={`Flyer ${e.nome}`} style={{ width: '100%', height: 'auto', display: 'block' }} />
+            <img src={e.flyer} alt={`Flyer ${e.nome}`} style={{ width: '100%', aspectRatio: '4 / 5', objectFit: 'cover', display: 'block' }} />
             <div style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
               <h2 style={{ margin: 0, fontSize: 24 }}>{e.nome}</h2>
               <div style={{ color: 'var(--pink)', fontWeight: 700 }}>{e.datas}</div>
