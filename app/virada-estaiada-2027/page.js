@@ -165,19 +165,35 @@ export default function ViradaEstaiada2027Page() {
       <Nav />
       <main>
         {/* HERO */}
-        <section style={{padding:'56px var(--px) 32px',maxWidth:'800px',margin:'0 auto'}}>
-          <div style={{display:'flex',flexWrap:'wrap',gap:'10px',alignItems:'center',marginBottom:'20px'}}>
-            <div style={{display:'inline-block',fontSize:'11px',fontWeight:600,letterSpacing:'0.14em',textTransform:'uppercase',color:'#C8963C',background:'rgba(200,150,60,0.1)',border:'1px solid rgba(200,150,60,0.3)',padding:'5px 14px',borderRadius:'20px'}}>
-              🎆 Réveillon 2027 — São Paulo
+        <section style={{background:'radial-gradient(ellipse at 70% 30%, rgba(200,150,60,0.16), transparent 60%), linear-gradient(180deg,#0b1222 0%, #0a0a0a 100%)',borderBottom:'1px solid var(--border)',marginBottom:'40px'}}>
+          <div style={{maxWidth:'1040px',margin:'0 auto',padding:'40px var(--px) 48px',display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(300px,1fr))',gap:'32px',alignItems:'center'}}>
+            <div>
+              <img src="/virada-estaiada-2027-logo.webp" alt="Virada Estaiada" width="560" height="346" fetchPriority="high" style={{width:'100%',maxWidth:'300px',height:'auto',display:'block',marginBottom:'22px'}} />
+              <h1 style={{fontFamily:'var(--font-display)',fontSize:'clamp(22px,3.6vw,32px)',fontWeight:700,lineHeight:1.15,letterSpacing:'-0.02em',marginBottom:'12px'}}>
+                Réveillon 2027 com <span style={{color:'#C8963C'}}>vista para a Ponte Estaiada</span>
+              </h1>
+              <div style={{fontSize:'15px',fontWeight:600,color:'var(--text)',marginBottom:'18px',letterSpacing:'0.02em'}}>
+                31/12 · a partir das 19h · Varanda Estaiada, SP
+              </div>
+              <div style={{display:'flex',flexWrap:'wrap',gap:'8px',marginBottom:'22px'}}>
+                {['BED', 'ODDS', 'DJ Will + Live Sax', 'Open bar premium', 'Open food', 'Queima de fogos'].map(t => (
+                  <span key={t} style={{fontSize:'12px',fontWeight:600,color:'var(--text-muted)',border:'1px solid var(--border)',background:'rgba(255,255,255,0.03)',padding:'6px 12px',borderRadius:'999px'}}>{t}</span>
+                ))}
+              </div>
+              <div style={{marginBottom:'14px'}}><OffBadge size="lg" /></div>
+              <a href={LINK_AFILIADO} target="_blank" rel="noopener noreferrer" style={{display:'flex',alignItems:'center',justifyContent:'center',width:'100%',maxWidth:'380px',background:'var(--pink)',color:'#fff',fontFamily:'var(--font-display)',fontSize:'16px',fontWeight:700,padding:'17px 28px',borderRadius:'10px',marginBottom:'10px'}}>
+                Comprar com 20% OFF
+              </a>
+              <div style={{fontSize:'12px',color:'var(--text-faint)'}}>Cupom DIRECT20 já aplicado no link · ingressos e mesas</div>
             </div>
-            <OffBadge />
+            <div style={{maxWidth:'440px',width:'100%',justifySelf:'center'}}>
+              <img src="/virada-estaiada-2027-flyer.jpg" alt="Virada Estaiada 2027 — réveillon no Varanda Estaiada, com vista para a Ponte Estaiada" fetchPriority="high" style={{width:'100%',height:'auto',display:'block',borderRadius:'14px',border:'1px solid rgba(200,150,60,0.35)',boxShadow:'0 24px 60px rgba(0,0,0,0.55)'}} />
+            </div>
           </div>
-          <h1 style={{fontFamily:'var(--font-display)',fontSize:'clamp(28px,5vw,44px)',fontWeight:700,lineHeight:1.15,letterSpacing:'-0.02em',marginBottom:'20px'}}>
-            Virada Estaiada 2027 com 20% OFF: réveillon no Varanda Estaiada
-          </h1>
-          <div style={{width:'100%',borderRadius:'12px',overflow:'hidden',border:'1px solid var(--border)',marginBottom:'24px'}}>
-            <img src={IMAGE_PATH} alt="Virada Estaiada — réveillon no Varanda Estaiada, em São Paulo" style={{width:'100%',height:'auto',display:'block'}} />
-          </div>
+        </section>
+
+        {/* INTRO */}
+        <section style={{...SECTION,paddingBottom:'32px'}}>
           <p style={{...P,fontSize:'16px',marginBottom:'16px'}}>
             A Virada Estaiada recebe 2027 com a Ponte Estaiada de moldura: show do BED (Bruninho e Davi), ODDS e DJ Will com Live Sax, open bar premium, open food assinado pela Frimesa e queima de fogos à meia-noite. 31 de dezembro, a partir das 19h.
           </p>
