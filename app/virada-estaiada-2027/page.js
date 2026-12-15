@@ -20,7 +20,7 @@ export const metadata = {
     type: 'website',
     siteName: 'Direct Network',
     url: PAGE_URL,
-    images: [{ url: IMAGE_PATH, width: 1200, height: 630, alt: 'Virada Estaiada' }],
+    images: [{ url: IMAGE_PATH, width: 1200, height: 630, alt: 'Virada Estaiada — o maior réveillon de São Paulo' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -165,29 +165,26 @@ export default function ViradaEstaiada2027Page() {
       <Nav />
       <main>
         {/* HERO */}
-        <section style={{background:'radial-gradient(ellipse at 70% 30%, rgba(200,150,60,0.16), transparent 60%), linear-gradient(180deg,#0b1222 0%, #0a0a0a 100%)',borderBottom:'1px solid var(--border)',marginBottom:'40px'}}>
-          <div style={{maxWidth:'1040px',margin:'0 auto',padding:'40px var(--px) 48px',display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(300px,1fr))',gap:'32px',alignItems:'center'}}>
-            <div>
-              <img src="/virada-estaiada-2027-logo.webp" alt="Virada Estaiada" width="560" height="346" fetchPriority="high" style={{width:'100%',maxWidth:'300px',height:'auto',display:'block',marginBottom:'22px'}} />
-              <h1 style={{fontFamily:'var(--font-display)',fontSize:'clamp(22px,3.6vw,32px)',fontWeight:700,lineHeight:1.15,letterSpacing:'-0.02em',marginBottom:'12px'}}>
-                Réveillon 2027 com <span style={{color:'#C8963C'}}>vista para a Ponte Estaiada</span>
+        <section style={{background:'linear-gradient(180deg,#05070f 0%, #0a0a0a 100%)',borderBottom:'1px solid var(--border)',marginBottom:'40px'}}>
+          <div style={{maxWidth:'1040px',margin:'0 auto',padding:'24px var(--px) 44px'}}>
+            <img src="/virada-estaiada-2027-banner.jpg" alt="Virada Estaiada — o maior réveillon de São Paulo, com vista para a Ponte Estaiada" width="1201" height="737" fetchPriority="high" style={{width:'100%',height:'auto',maxHeight:'440px',objectFit:'cover',objectPosition:'center 45%',display:'block',borderRadius:'14px',border:'1px solid rgba(200,150,60,0.3)',boxShadow:'0 24px 60px rgba(0,0,0,0.55)',marginBottom:'28px'}} />
+            <div style={{maxWidth:'640px',margin:'0 auto',textAlign:'center'}}>
+              <h1 style={{fontFamily:'var(--font-display)',fontSize:'clamp(24px,4vw,36px)',fontWeight:700,lineHeight:1.15,letterSpacing:'-0.02em',marginBottom:'12px'}}>
+                Virada Estaiada 2027: réveillon com <span style={{color:'#C8963C'}}>vista para a Ponte Estaiada</span>
               </h1>
               <div style={{fontSize:'15px',fontWeight:600,color:'var(--text)',marginBottom:'18px',letterSpacing:'0.02em'}}>
                 31/12 · a partir das 19h · Varanda Estaiada, SP
               </div>
-              <div style={{display:'flex',flexWrap:'wrap',gap:'8px',marginBottom:'22px'}}>
+              <div style={{display:'flex',flexWrap:'wrap',justifyContent:'center',gap:'8px',marginBottom:'22px'}}>
                 {['BED', 'ODDS', 'DJ Will + Live Sax', 'Open bar premium', 'Open food', 'Queima de fogos'].map(t => (
                   <span key={t} style={{fontSize:'12px',fontWeight:600,color:'var(--text-muted)',border:'1px solid var(--border)',background:'rgba(255,255,255,0.03)',padding:'6px 12px',borderRadius:'999px'}}>{t}</span>
                 ))}
               </div>
               <div style={{marginBottom:'14px'}}><OffBadge size="lg" /></div>
-              <a href={LINK_AFILIADO} target="_blank" rel="noopener noreferrer" style={{display:'flex',alignItems:'center',justifyContent:'center',width:'100%',maxWidth:'380px',background:'var(--pink)',color:'#fff',fontFamily:'var(--font-display)',fontSize:'16px',fontWeight:700,padding:'17px 28px',borderRadius:'10px',marginBottom:'10px'}}>
+              <a href={LINK_AFILIADO} target="_blank" rel="noopener noreferrer" style={{display:'flex',alignItems:'center',justifyContent:'center',width:'100%',maxWidth:'380px',margin:'0 auto 10px',background:'var(--pink)',color:'#fff',fontFamily:'var(--font-display)',fontSize:'16px',fontWeight:700,padding:'17px 28px',borderRadius:'10px'}}>
                 Comprar com 20% OFF
               </a>
               <div style={{fontSize:'12px',color:'var(--text-faint)'}}>Cupom DIRECT20 já aplicado no link · ingressos e mesas</div>
-            </div>
-            <div style={{maxWidth:'440px',width:'100%',justifySelf:'center'}}>
-              <img src="/virada-estaiada-2027-flyer.jpg" alt="Virada Estaiada 2027 — réveillon no Varanda Estaiada, com vista para a Ponte Estaiada" fetchPriority="high" style={{width:'100%',height:'auto',display:'block',borderRadius:'14px',border:'1px solid rgba(200,150,60,0.35)',boxShadow:'0 24px 60px rgba(0,0,0,0.55)'}} />
             </div>
           </div>
         </section>
