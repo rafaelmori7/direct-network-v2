@@ -135,7 +135,7 @@ const FICHA = [
   ['Data', '31 de dezembro de 2026'],
   ['Horário', 'A partir das 19h'],
   ['Local', 'Varanda Estaiada — Av. Dr. Chucri Zaidan, 155, Vila Cordeiro, São Paulo/SP'],
-  ['Line-up', 'BED (Bruninho e Davi), ODDS e DJ Will + Live Sax'],
+  ['Line-up', 'BED (Bruninho e Davi), ODDS e DJ Will + Live Sax. Mais atrações divulgadas em breve'],
   ['Open bar', 'Premium: gin, vodka, whisky, cerveja, vinhos, espumante, shots e softs'],
   ['Open food', 'Antepastos, quentinhos, mesa de frios, ceia, sobremesas e lanchinho da madrugada'],
   ['Queima de fogos', 'À meia-noite, com vista para a Ponte Estaiada'],
@@ -149,7 +149,7 @@ const OUTROS = REVEILLONS_SP.filter(r => r.slug !== 'virada-estaiada-2027')
 const FAQ = [
   ['Quando é a Virada Estaiada 2027?', 'Dia 31 de dezembro de 2026, a partir das 19h.'],
   ['Onde é a Virada Estaiada?', 'No Varanda Estaiada, na Av. Dr. Chucri Zaidan, 155, Vila Cordeiro, São Paulo.'],
-  ['Quem toca na Virada Estaiada 2027?', 'BED (Bruninho e Davi), ODDS e DJ Will com Live Sax.'],
+  ['Quem toca na Virada Estaiada 2027?', 'BED (Bruninho e Davi), ODDS e DJ Will com Live Sax. Mais atrações serão divulgadas em breve.'],
   ['Tem cupom de desconto para a Virada Estaiada?', 'Sim. O cupom DIRECT20 dá 20% OFF no ingresso e nas mesas. Pelo link da Direct ele já vem aplicado, e também funciona digitado no checkout.'],
   ['O que tem no open bar?', 'Gin, vodka, whisky e cerveja premium, vinhos branco, rosé e tinto, espumante, licores, tequilas, água, refrigerantes, tônica e sucos.'],
   ['O que tem no open food?', 'Antepastos, quentinhos, mesa de frios, ceia completa com opções vegetarianas, sobremesas e lanchinho da madrugada, com cardápio da Frimesa.'],
@@ -205,6 +205,9 @@ export default function ViradaEstaiada2027Page() {
                 </div>
               </div>
             ))}
+          </div>
+          <div style={{marginTop:'14px',textAlign:'center',fontFamily:'var(--font-display)',fontSize:'15px',fontWeight:600,color:'#C8963C',background:'rgba(200,150,60,0.08)',border:'1px dashed rgba(200,150,60,0.4)',borderRadius:'var(--radius)',padding:'14px'}}>
+            + atrações divulgadas em breve
           </div>
         </section>
 
