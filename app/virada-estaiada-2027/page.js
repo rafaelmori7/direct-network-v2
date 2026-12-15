@@ -3,8 +3,8 @@ import Nav from '../components/Nav'
 import Footer from '../components/Footer'
 import { REVEILLONS_SP } from '../../lib/reveillons-sp'
 
-const TITLE = 'Virada Estaiada 2027 | Ingressos com Desconto — Cupom DIRECT'
-const DESCRIPTION = 'Ingressos para a Virada Estaiada 2027 com desconto pelo cupom DIRECT. Open bar e open food premium no Varanda Estaiada, 31 de dezembro, das 20h às 3h.'
+const TITLE = 'Virada Estaiada 2027 | 20% OFF com o Cupom DIRECT20'
+const DESCRIPTION = 'Ingressos e mesas para a Virada Estaiada 2027 com 20% OFF pelo cupom DIRECT20. Open bar, open food e queima de fogos no Varanda Estaiada, 31 de dezembro, a partir das 19h.'
 const IMAGE_PATH = '/virada-estaiada-2027.jpg'
 const IMAGE_URL = `https://www.directnw.com.br${IMAGE_PATH}`
 const PAGE_PATH = '/virada-estaiada-2027'
@@ -32,14 +32,14 @@ export const metadata = {
 
 const VENDAS_ABERTAS = true
 const LINK_GRUPO_WHATSAPP = 'https://curt.link/grupo-direct' // TODO: trocar pelo link do grupo específico da Virada Estaiada (pendência Rafael)
-const LINK_AFILIADO = 'https://cart.ingresse.com/3d4b6ddf-c1ec-4d81-804c-cb89320d6795/tickets?cod=DIRECT'
+const LINK_AFILIADO = 'https://cart.ingresse.com/3d4b6ddf-c1ec-4d81-804c-cb89320d6795/tickets?cod=DIRECT20'
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Event',
   name: 'Virada Estaiada 2027',
-  description: 'Réveillon 2027 no Varanda Estaiada, em São Paulo, com open bar premium, open food premium e atração musical ao vivo.',
-  startDate: '2026-12-31T20:00:00-03:00',
+  description: 'Réveillon 2027 no Varanda Estaiada, em São Paulo, com open bar, open food, banda, DJs e queima de fogos à meia-noite.',
+  startDate: '2026-12-31T19:00:00-03:00',
   endDate: '2027-01-01T03:00:00-03:00',
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
@@ -77,9 +77,9 @@ function ConversionBlock() {
 
   return (
     <div style={{background:'rgba(233,30,140,0.05)',border:'1px solid rgba(233,30,140,0.25)',borderRadius:'var(--radius)',padding:'24px',textAlign:'center'}}>
-      <div style={{fontFamily:'var(--font-display)',fontSize:'18px',fontWeight:700,marginBottom:'8px'}}>Ingressos à venda com desconto Direct</div>
+      <div style={{fontFamily:'var(--font-display)',fontSize:'18px',fontWeight:700,marginBottom:'8px'}}>20% OFF em ingressos e mesas com o cupom DIRECT20</div>
       <p style={{fontSize:'14px',color:'var(--text-muted)',lineHeight:1.7,marginBottom:'18px',maxWidth:'520px',marginLeft:'auto',marginRight:'auto'}}>
-        Compre pelo nosso link e o cupom <strong>DIRECT</strong> já vem aplicado. Também funciona digitando <strong>DIRECT</strong> no checkout.
+        Compre pelo nosso link e o cupom <strong>DIRECT20</strong> já vem aplicado no ingresso e nas mesas para 4 e 6 pessoas. Também funciona digitando <strong>DIRECT20</strong> no checkout.
       </p>
       <a href={LINK_AFILIADO} target="_blank" rel="noopener noreferrer" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',background:'var(--pink)',color:'#fff',fontFamily:'var(--font-display)',fontSize:'15px',fontWeight:600,padding:'16px 28px',borderRadius:'8px'}}>
         Comprar com desconto
@@ -91,25 +91,30 @@ function ConversionBlock() {
 const FICHA = [
   ['Evento', 'Virada Estaiada 2027'],
   ['Data', '31 de dezembro de 2026'],
-  ['Horário', 'Das 20h às 3h'],
+  ['Horário', 'A partir das 19h'],
   ['Local', 'Varanda Estaiada — Av. Dr. Chucri Zaidan, 155, Vila Cordeiro, São Paulo/SP'],
   ['Open bar', 'Premium, durante toda a festa'],
   ['Open food', 'Premium, incluso'],
-  ['Atração musical', 'Ao vivo, nome a ser anunciado'],
-  ['Vendas', 'Abertas, com desconto Direct pelo cupom DIRECT'],
-  ['Cupom de desconto', 'DIRECT'],
+  ['Queima de fogos', 'À meia-noite, com vista para a Ponte Estaiada'],
+  ['Música', 'Banda, DJs e atrações especiais'],
+  ['Ingresso', 'Lote 4: de R$ 650 por R$ 520 com o cupom (+ taxa de serviço de R$ 65)'],
+  ['Mesas', 'Para 4 e 6 pessoas, também com 20% OFF'],
+  ['Estacionamento', 'Vendido junto no checkout da Ingresse'],
+  ['Cupom de desconto', 'DIRECT20 — 20% OFF'],
 ]
 
 const OUTROS = REVEILLONS_SP.filter(r => r.slug !== 'virada-estaiada-2027')
 
 const FAQ = [
-  ['Quando é a Virada Estaiada 2027?', 'Dia 31 de dezembro de 2026, das 20h às 3h.'],
+  ['Quando é a Virada Estaiada 2027?', 'Dia 31 de dezembro de 2026, a partir das 19h.'],
   ['Onde é a Virada Estaiada?', 'No Varanda Estaiada, na Av. Dr. Chucri Zaidan, 155, Vila Cordeiro, São Paulo.'],
-  ['As vendas já estão abertas?', 'Sim. A venda está na pré-venda, que é o menor valor da temporada e tem quantidade limitada.'],
-  ['Quanto custa o ingresso?', 'O valor atual do lote aparece no checkout ao abrir o link de compra. O preço sobe a cada virada de lote.'],
-  ['Tem open bar?', 'Sim, open bar premium durante toda a festa, além de open food premium incluso.'],
-  ['Qual é o line-up?', 'A produção confirmou uma atração musical ao vivo e ainda não divulgou o nome.'],
-  ['Tem cupom de desconto para a Virada Estaiada?', 'Sim. Comprando pelo link da Direct o cupom DIRECT já vem aplicado, e ele também funciona digitado no checkout.'],
+  ['As vendas já estão abertas?', 'Sim. A venda está no 4º lote, e o preço sobe a cada virada de lote.'],
+  ['Quanto custa o ingresso?', 'No 4º lote, o ingresso sai de R$ 650 por R$ 520 com o cupom DIRECT20, mais taxa de serviço de R$ 65. O valor atualizado aparece no checkout.'],
+  ['Tem mesa?', 'Sim. Há mesas para 4 e 6 pessoas, também com 20% OFF pelo cupom DIRECT20.'],
+  ['Tem estacionamento?', 'Sim. O estacionamento é vendido no mesmo checkout da Ingresse, junto com o ingresso.'],
+  ['Tem open bar?', 'Sim, open bar e open food durante toda a festa, além de queima de fogos à meia-noite.'],
+  ['Qual é o line-up?', 'A festa tem banda, DJs e atrações especiais.'],
+  ['Tem cupom de desconto para a Virada Estaiada?', 'Sim. O cupom DIRECT20 dá 20% OFF no ingresso e nas mesas. Pelo link da Direct ele já vem aplicado, e também funciona digitado no checkout.'],
 ]
 
 export default function ViradaEstaiada2027Page() {
@@ -130,15 +135,15 @@ export default function ViradaEstaiada2027Page() {
             <img src={IMAGE_PATH} alt="Virada Estaiada — réveillon no Varanda Estaiada, em São Paulo" style={{width:'100%',height:'auto',display:'block'}} />
           </div>
           <p style={{fontSize:'16px',color:'var(--text-muted)',lineHeight:1.75,marginBottom:'16px'}}>
-            A Virada Estaiada volta em 31 de dezembro de 2026 para receber 2027 do melhor ângulo da cidade, com a Ponte Estaiada de moldura. Open bar premium, open food premium e atração musical ao vivo, das 20h às 3h.
+            A Virada Estaiada volta em 31 de dezembro de 2026 para receber 2027 do melhor ângulo da cidade, com a Ponte Estaiada de moldura. Open bar, open food, banda, DJs e queima de fogos à meia-noite, a partir das 19h.
           </p>
           <p style={{fontSize:'16px',color:'var(--text-muted)',lineHeight:1.75}}>
-            A Direct tem link com desconto para a festa. Abaixo você encontra tudo o que já foi confirmado e como garantir o seu ingresso pelo menor valor.
+            Com o cupom DIRECT20 você garante 20% OFF no ingresso e nas mesas. Abaixo você encontra tudo o que está incluso e como comprar.
           </p>
         </section>
 
         {/* CONVERSÃO */}
-        <section style={{maxWidth:'800px',margin:'0 auto',padding:'0 var(--px) 48px'}}>
+        <section id="ingressos" style={{maxWidth:'800px',margin:'0 auto',padding:'0 var(--px) 48px',scrollMarginTop:'90px'}}>
           <ConversionBlock />
         </section>
 
@@ -177,29 +182,47 @@ export default function ViradaEstaiada2027Page() {
             Quanto custa
           </h2>
           <p style={{fontSize:'15px',color:'var(--text-muted)',lineHeight:1.8,marginBottom:'16px'}}>
-            As vendas da Virada Estaiada 2027 já estão abertas, na pré-venda. O valor atual aparece no checkout ao abrir o link de compra abaixo.
-          </p>
-          <p style={{fontSize:'15px',color:'var(--text-muted)',lineHeight:1.8,marginBottom:'16px'}}>
-            A pré-venda é o menor valor do ano e tem quantidade limitada. Em réveillon de São Paulo o preço sobe a cada lote, e quem compra depois da virada de lote paga mais pelo mesmo ingresso.
+            A venda está no 4º lote: o ingresso sai de <strong style={{color:'var(--text)'}}>R$ 650 por R$ 520</strong> com o cupom DIRECT20, mais taxa de serviço de R$ 65 e as taxas do meio de pagamento.
           </p>
           <p style={{fontSize:'15px',color:'var(--text-muted)',lineHeight:1.8}}>
-            Comprando pelo link da Direct, o cupom DIRECT aplica o desconto sobre o lote que estiver aberto.
+            O preço sobe a cada virada de lote. Comprando pelo link da Direct, o cupom DIRECT20 aplica 20% OFF sobre o lote que estiver aberto, e o valor atualizado aparece no checkout.
+          </p>
+        </section>
+
+        {/* MESAS */}
+        <section id="mesas" style={{maxWidth:'800px',margin:'0 auto',padding:'0 var(--px) 56px',scrollMarginTop:'90px'}}>
+          <h2 style={{fontFamily:'var(--font-display)',fontSize:'clamp(22px,4vw,28px)',fontWeight:700,letterSpacing:'-0.02em',marginBottom:'20px'}}>
+            Mesas para 4 e 6 pessoas
+          </h2>
+          <p style={{fontSize:'15px',color:'var(--text-muted)',lineHeight:1.8,marginBottom:'24px'}}>
+            Vai em grupo? A Virada Estaiada tem mesas para 4 e 6 pessoas, também com 20% OFF pelo cupom DIRECT20. Escolha a mesa no mesmo checkout do ingresso.
+          </p>
+          <ConversionBlock />
+        </section>
+
+        {/* ESTACIONAMENTO */}
+        <section id="estacionamento" style={{maxWidth:'800px',margin:'0 auto',padding:'0 var(--px) 56px',scrollMarginTop:'90px'}}>
+          <h2 style={{fontFamily:'var(--font-display)',fontSize:'clamp(22px,4vw,28px)',fontWeight:700,letterSpacing:'-0.02em',marginBottom:'20px'}}>
+            Estacionamento
+          </h2>
+          <p style={{fontSize:'15px',color:'var(--text-muted)',lineHeight:1.8}}>
+            O estacionamento é vendido no checkout da Ingresse, junto com o ingresso. Garanta a vaga na mesma compra.
           </p>
         </section>
 
         {/* O QUE ESTÁ INCLUSO */}
-        <section style={{maxWidth:'800px',margin:'0 auto',padding:'0 var(--px) 56px'}}>
+        <section id="incluso" style={{maxWidth:'800px',margin:'0 auto',padding:'0 var(--px) 56px',scrollMarginTop:'90px'}}>
           <h2 style={{fontFamily:'var(--font-display)',fontSize:'clamp(22px,4vw,28px)',fontWeight:700,letterSpacing:'-0.02em',marginBottom:'20px'}}>
             O que está incluso
           </h2>
           <p style={{fontSize:'15px',color:'var(--text-muted)',lineHeight:1.8,marginBottom:'16px'}}>
-            <strong style={{color:'var(--text)'}}>Open bar premium.</strong> Bebida liberada durante toda a festa, das 20h às 3h.
+            <strong style={{color:'var(--text)'}}>Open bar.</strong> Bebida liberada durante toda a festa, a partir das 19h.
           </p>
           <p style={{fontSize:'15px',color:'var(--text-muted)',lineHeight:1.8,marginBottom:'16px'}}>
-            <strong style={{color:'var(--text)'}}>Open food premium.</strong> Comida inclusa no ingresso, sem consumação à parte.
+            <strong style={{color:'var(--text)'}}>Open food.</strong> Comida inclusa no ingresso, sem consumação à parte.
           </p>
           <p style={{fontSize:'15px',color:'var(--text-muted)',lineHeight:1.8}}>
-            <strong style={{color:'var(--text)'}}>Atração musical ao vivo.</strong> A produção confirmou que haverá show e anuncia o nome em breve. Esta página é atualizada no mesmo dia do anúncio.
+            <strong style={{color:'var(--text)'}}>Música e fogos.</strong> Banda, DJs e atrações especiais, com queima de fogos à meia-noite e vista para a Ponte Estaiada.
           </p>
         </section>
 
@@ -248,7 +271,7 @@ export default function ViradaEstaiada2027Page() {
         <section style={{maxWidth:'800px',margin:'0 auto',padding:'0 var(--px) 72px'}}>
           <hr style={{border:'none',borderTop:'1px solid var(--border)',marginBottom:'40px'}} />
           <p style={{fontSize:'15px',color:'var(--text-muted)',lineHeight:1.8,marginBottom:'24px',textAlign:'center'}}>
-            O primeiro lote da Virada Estaiada é sempre o mais disputado da temporada. Garanta o seu com o desconto da Direct.
+            O preço sobe a cada virada de lote. Garanta o seu com 20% OFF pelo cupom DIRECT20.
           </p>
           <ConversionBlock />
         </section>
