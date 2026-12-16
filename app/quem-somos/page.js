@@ -90,7 +90,7 @@ export default function QuemSomosPage() {
                   </div>
                 ))}
               </div>
-              <a href="https://chat.whatsapp.com/DylGoK7gscc9e4wJkqxspx" target="_blank"
+              <a href="https://curt.link/grupo-direct" target="_blank" rel="noopener noreferrer"
                 style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',marginTop:'24px',padding:'12px 20px',borderRadius:'7px',fontSize:'13px',fontWeight:600,background:'#25D366',color:'#fff'}}>
                 Entrar no grupo WhatsApp
               </a>
@@ -111,7 +111,7 @@ export default function QuemSomosPage() {
                   </div>
                 ))}
               </div>
-              <a href="https://www.directclub.com.br" target="_blank"
+              <a href="https://www.directclub.com.br" target="_blank" rel="noopener noreferrer"
                 style={{display:'block',marginTop:'24px',textAlign:'center',padding:'12px 20px',borderRadius:'7px',fontSize:'13px',fontWeight:600,background:'#C8963C',color:'#fff'}}>
                 Conhecer o Direct Club →
               </a>

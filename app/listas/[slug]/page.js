@@ -39,7 +39,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   try {
     const lista = await getLista(params.slug)
-    if (!lista) return {}
+    if (!lista) return { title: 'Página não encontrada | Direct Network', robots: { index: false, follow: false } }
     const f = lista.fields
     const flyerUrl = f.flyer?.fields?.file?.url
     const passou = eventoPassou(f.data)
@@ -68,12 +68,15 @@ export async function generateMetadata({ params }) {
         images: flyerUrl ? [`https:${flyerUrl}?w=1200&fm=jpg&q=80`] : [],
       },
     }
-  } catch { return {} }
+  } catch (e) {
+    console.error('generateMetadata falhou', params.slug, e)
+    throw e
+  }
 }
 
 export default async function ListaPage({ params }) {
   let lista
-  try { lista = await getLista(params.slug) } catch { notFound() }
+  lista = await getLista(params.slug) // erro do CMS propaga (500, nao cacheado) em vez de virar 404 falso
   if (!lista) notFound()
 
   const f = lista.fields
@@ -162,7 +165,7 @@ export default async function ListaPage({ params }) {
               </div>
 
               {/* BOTÃO PRINCIPAL */}
-              <a href={f.linkDeLista} target="_blank" style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'10px',width:'100%',background:'#C8963C',color:'#fff',fontFamily:'var(--font-display)',fontSize:'15px',fontWeight:600,padding:'16px',borderRadius:'8px'}}>
+              <a href={f.linkDeLista} target="_blank" rel="noopener noreferrer" style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'10px',width:'100%',background:'#C8963C',color:'#fff',fontFamily:'var(--font-display)',fontSize:'15px',fontWeight:600,padding:'16px',borderRadius:'8px'}}>
                 Colocar nome na lista
               </a>
 
@@ -214,7 +217,7 @@ export default async function ListaPage({ params }) {
               <strong style={{fontFamily:'var(--font-display)',fontSize:'13px',fontWeight:600,display:'block',marginBottom:'2px'}}>Quer receber as próximas listas?</strong>
               <p style={{fontSize:'12px',color:'var(--text-muted)'}}>Entre no grupo WhatsApp da Direct Network.</p>
             </div>
-            <a href="https://curt.link/grupo-direct" target="_blank" style={{display:'flex',alignItems:'center',gap:'7px',background:'#25D366',color:'#fff',fontSize:'12px',fontWeight:500,padding:'9px 16px',borderRadius:'6px',whiteSpace:'nowrap'}}>Entrar</a>
+            <a href="https://curt.link/grupo-direct" target="_blank" rel="noopener noreferrer" style={{display:'flex',alignItems:'center',gap:'7px',background:'#25D366',color:'#fff',fontSize:'12px',fontWeight:500,padding:'9px 16px',borderRadius:'6px',whiteSpace:'nowrap'}}>Entrar</a>
           </div>
 
         </div>

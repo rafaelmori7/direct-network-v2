@@ -97,7 +97,7 @@ export default async function Home() {
             <strong style={{fontFamily:'var(--font-display)',fontSize:'15px',fontWeight:600,display:'block',marginBottom:'4px'}}>Receba os próximos eventos em primeira mão</strong>
             <p style={{fontSize:'13px',color:'var(--text-muted)'}}>Entre no grupo e nunca perca uma festa com desconto.</p>
           </div>
-          <a href="https://curt.link/grupo-direct" target="_blank" style={{display:'flex',alignItems:'center',gap:'8px',background:'#25D366',color:'#fff',fontSize:'13px',fontWeight:500,padding:'11px 20px',borderRadius:'6px',whiteSpace:'nowrap',flexShrink:0}}>
+          <a href="https://curt.link/grupo-direct" target="_blank" rel="noopener noreferrer" style={{display:'flex',alignItems:'center',gap:'8px',background:'#25D366',color:'#fff',fontSize:'13px',fontWeight:500,padding:'11px 20px',borderRadius:'6px',whiteSpace:'nowrap',flexShrink:0}}>
             Entrar no grupo
           </a>
         </div>
@@ -121,7 +121,7 @@ export default async function Home() {
                 ))}
               </div>
               <div style={{display:'flex',alignItems:'center',gap:'16px',flexWrap:'wrap'}}>
-                <a href="https://www.directclub.com.br" target="_blank" style={{display:'inline-flex',alignItems:'center',gap:'8px',background:'#C8963C',color:'#fff',fontFamily:'var(--font-display)',fontSize:'14px',fontWeight:600,padding:'12px 24px',borderRadius:'8px',whiteSpace:'nowrap'}}>
+                <a href="https://www.directclub.com.br" target="_blank" rel="noopener noreferrer" style={{display:'inline-flex',alignItems:'center',gap:'8px',background:'#C8963C',color:'#fff',fontFamily:'var(--font-display)',fontSize:'14px',fontWeight:600,padding:'12px 24px',borderRadius:'8px',whiteSpace:'nowrap'}}>
                   Quero acesso VIP →
                 </a>
                 <span style={{fontSize:'13px',color:'var(--text-faint)'}}>A partir de <strong style={{color:'#C8963C'}}>R$&nbsp;48/mês</strong></span>

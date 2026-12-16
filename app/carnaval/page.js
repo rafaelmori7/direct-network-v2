@@ -7,7 +7,8 @@ const EVENTOS = [
     nome: 'Odisseia Carnaval',
     datas: '6, 8 e 9 de fevereiro de 2027',
     local: 'Varanda Estaiada',
-    endereco: 'Av. Magalhães de Castro, 6118 — Jardim Panorama, São Paulo/SP',
+    endereco: 'Av. Dr. Chucri Zaidan, 155 — Vila Cordeiro, São Paulo/SP',
+    rua: 'Av. Dr. Chucri Zaidan, 155',
     flyer: '/carnaval-odisseia.jpg',
     descricao: 'Três dias de carnaval no Varanda Estaiada. Setores: pista e backstage. Limite de 6 ingressos por CPF.',
     lineup: [
@@ -23,7 +24,7 @@ const EVENTOS = [
     nome: 'Carnaval Na Cidade CarnaUOL',
     datas: '7, 8 e 13 de fevereiro de 2027',
     local: 'Centro Esportivo Tietê',
-    endereco: 'Av. Santos Dumont, 843 — Luz, São Paulo/SP',
+    endereco: 'São Paulo/SP',
     flyer: '/carnaval-cnc.jpg',
     descricao: 'Festival com pop, pagode, axé e eletrônico no mesmo palco, em três dias de festa.',
     lineup: [
@@ -41,6 +42,15 @@ export const metadata = {
   title: 'Carnaval 2027 em São Paulo — Odisseia e Carnaval Na Cidade | Direct Network',
   description:
     'Odisseia Carnaval (Varanda Estaiada) e Carnaval Na Cidade CarnaUOL: line-up por dia, datas e ingressos com desconto Cupom DIRECT.',
+  alternates: { canonical: '/carnaval' },
+  openGraph: {
+    title: 'Carnaval 2027 em São Paulo — Odisseia e Carnaval Na Cidade',
+    description: 'Line-up por dia, datas e ingressos com desconto Cupom DIRECT.',
+    type: 'website',
+    siteName: 'Direct Network',
+    url: 'https://www.directnw.com.br/carnaval',
+    images: [{ url: '/carnaval-odisseia.jpg', width: 1080, height: 1350, alt: 'Flyer da Odisseia Carnaval 2027' }],
+  },
 }
 
 export default function Carnaval() {
@@ -52,7 +62,13 @@ export default function Carnaval() {
     endDate: e.isoEnd,
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    location: { '@type': 'Place', name: e.local, address: e.endereco },
+    image: `https://www.directnw.com.br${e.flyer}`,
+    location: {
+      '@type': 'Place',
+      name: e.local,
+      address: { '@type': 'PostalAddress', ...(e.rua && { streetAddress: e.rua }), addressLocality: 'São Paulo', addressRegion: 'SP', addressCountry: 'BR' },
+    },
+    organizer: { '@type': 'Organization', name: 'Direct Network', url: 'https://www.directnw.com.br' },
     description: e.descricao,
     offers: { '@type': 'Offer', url: e.link, availability: 'https://schema.org/InStock' },
   }))
@@ -72,13 +88,13 @@ export default function Carnaval() {
       </p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
-        {EVENTOS.map((e) => (
+        {EVENTOS.map((e, i) => (
           <article
             key={e.nome}
             style={{ border: '1px solid #2a2a2a', borderRadius: 16, overflow: 'hidden', background: '#111', display: 'flex', flexDirection: 'column' }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={e.flyer} alt={`Flyer ${e.nome}`} style={{ width: '100%', aspectRatio: '4 / 5', objectFit: 'cover', display: 'block' }} />
+            <img src={e.flyer} alt={`Flyer do ${e.nome}: ${e.datas}, ${e.local}, São Paulo`} width={1080} height={1350} {...(i === 0 ? { fetchPriority: 'high' } : { loading: 'lazy' })} style={{ width: '100%', aspectRatio: '4 / 5', objectFit: 'cover', display: 'block' }} />
             <div style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
               <h2 style={{ margin: 0, fontSize: 24 }}>{e.nome}</h2>
               <div style={{ color: 'var(--pink)', fontWeight: 700 }}>{e.datas}</div>

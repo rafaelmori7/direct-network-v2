@@ -29,6 +29,7 @@ const ORGANIZATION_SCHEMA = {
   name: 'Direct Network',
   url: 'https://www.directnw.com.br',
   logo: 'https://www.directnw.com.br/logo.png',
+  email: 'contato@directnw.com.br',
 }
 
 // Sem SearchAction: o site não tem uma página de busca interna que a

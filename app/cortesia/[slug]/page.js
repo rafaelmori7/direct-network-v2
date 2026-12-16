@@ -8,7 +8,7 @@ export const revalidate = 86400
 export async function generateMetadata({ params }) {
   try {
     const cortesia = await getCortesia(params.slug)
-    if (!cortesia) return {}
+    if (!cortesia) return { title: 'Cortesia não encontrada | Direct Network', robots: { index: false, follow: false } }
     const f = cortesia.fields
     const ativo = f.ativo !== false
     const title = ativo
@@ -29,14 +29,15 @@ export async function generateMetadata({ params }) {
       openGraph: { title, description, type: 'website', siteName: 'Direct Network', url, images },
       twitter: { card: imagemUrl ? 'summary_large_image' : 'summary', title, description, images: images.map(i => i.url) },
     }
-  } catch {
-    return { alternates: { canonical: `/cortesia/${params.slug}` } }
+  } catch (e) {
+    console.error('generateMetadata cortesia falhou', params.slug, e)
+    throw e
   }
 }
 
 export default async function CortesiaSlugPage({ params }) {
   let cortesia
-  try { cortesia = await getCortesia(params.slug) } catch { notFound() }
+  cortesia = await getCortesia(params.slug) // erro do CMS propaga (500, nao cacheado) em vez de virar 404 falso
   if (!cortesia) notFound()
 
   const f = cortesia.fields

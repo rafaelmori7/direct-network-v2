@@ -22,10 +22,8 @@ function formatarData(dateStr, opts) {
 }
 
 async function getDadosGenero(generoSlug) {
-  let eventos = []
-  let listas = []
-  try { eventos = await getTodosEventos() } catch {}
-  try { listas = await getTodasListas() } catch {}
+  // Erro do CMS propaga (500) em vez de virar 404/pagina vazia cacheada.
+  const [eventos, listas] = await Promise.all([getTodosEventos(), getTodasListas()])
 
   const itens = [
     ...eventos.map(e => ({ ...e, tipo: 'evento' })),
@@ -60,7 +58,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const dados = await getDadosGenero(params.genero)
-  if (!dados) return {}
+  if (!dados) return { title: 'Página não encontrada | Direct Network', robots: { index: false, follow: false } }
   const { nomeGenero, proximos, passados } = dados
   const title = `Festas de ${nomeGenero} em São Paulo | Direct Network`
   const description = proximos.length
@@ -73,6 +71,8 @@ export async function generateMetadata({ params }) {
     title,
     description,
     alternates: { canonical: `/festas/${params.genero}` },
+    // Pagina de genero sem nenhum evento futuro e conteudo raso: nao indexar.
+    ...(proximos.length === 0 && { robots: { index: false, follow: true } }),
     openGraph: { title, description, type: 'website', siteName: 'Direct Network', url, images },
     twitter: { card: 'summary_large_image', title, description, images: images.map(i => i.url) },
   }
@@ -155,7 +155,7 @@ export default async function GeneroPage({ params }) {
               <strong style={{fontFamily:'var(--font-display)',fontSize:'13px',fontWeight:600,display:'block',marginBottom:'2px'}}>Quer receber as festas de {nomeGenero} antes de todo mundo?</strong>
               <p style={{fontSize:'12px',color:'var(--text-muted)'}}>Entre no grupo WhatsApp da Direct Network.</p>
             </div>
-            <a href="https://curt.link/grupo-direct" target="_blank" style={{display:'flex',alignItems:'center',gap:'7px',background:'#25D366',color:'#fff',fontSize:'12px',fontWeight:500,padding:'9px 16px',borderRadius:'6px',whiteSpace:'nowrap'}}>Entrar</a>
+            <a href="https://curt.link/grupo-direct" target="_blank" rel="noopener noreferrer" style={{display:'flex',alignItems:'center',gap:'7px',background:'#25D366',color:'#fff',fontSize:'12px',fontWeight:500,padding:'9px 16px',borderRadius:'6px',whiteSpace:'nowrap'}}>Entrar</a>
           </div>
 
           {passados.length > 0 && (

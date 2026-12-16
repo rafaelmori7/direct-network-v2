@@ -4,7 +4,7 @@ import Footer from '../components/Footer'
 import { REVEILLONS_SP } from '../../lib/reveillons-sp'
 
 const TITLE = 'Réveillon La Nuit 2027 | Ingressos com Desconto — Direct Network'
-const DESCRIPTION = 'Réveillon La Nuit 2027 na Casa Aragon, Butantã, São Paulo. Open bar premium, Chemical Surf e Banda Arnaldo Jr. no line-up. Ingressos com desconto Direct, a partir de R$ 420.'
+const DESCRIPTION = 'Réveillon La Nuit 2027 na Casa Aragon, Butantã, São Paulo. Open bar premium, Chemical Surf e Banda Arnaldo Jr. no line-up. Ingressos com desconto Direct.'
 const PAGE_PATH = '/reveillon-la-nuit-2027'
 const PAGE_URL = `https://www.directnw.com.br${PAGE_PATH}`
 const IMAGE_PATH = '/reveillon-la-nuit-2027.jpg'
@@ -32,9 +32,6 @@ export const metadata = {
 
 const LINK_AFILIADO = 'https://curt.link/reveillon-lanuit'
 
-// Lote em vigor até 07/10 (ou enquanto durar o estoque) — primeiro evento da
-// série com preço e link de venda já confirmados desde o início, então aqui
-// já entra o bloco offers no JSON-LD.
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Event',
@@ -56,38 +53,13 @@ const schema = {
       addressCountry: 'BR',
     },
   },
-  offers: [
-    {
-      '@type': 'Offer',
-      name: '2º lote — Open Bar individual',
-      price: '420.00',
-      priceCurrency: 'BRL',
-      url: LINK_AFILIADO,
-      availability: 'https://schema.org/InStock',
-      priceValidUntil: '2026-10-07',
-      validFrom: '2026-10-05',
-    },
-    {
-      '@type': 'Offer',
-      name: 'Pré-venda Combo — 2 ingressos Open Bar',
-      price: '800.00',
-      priceCurrency: 'BRL',
-      url: LINK_AFILIADO,
-      availability: 'https://schema.org/InStock',
-      priceValidUntil: '2026-10-07',
-      validFrom: '2026-10-05',
-    },
-    {
-      '@type': 'Offer',
-      name: 'Lounge Dining — All Inclusive',
-      price: '920.00',
-      priceCurrency: 'BRL',
-      url: LINK_AFILIADO,
-      availability: 'https://schema.org/InStock',
-      priceValidUntil: '2026-10-07',
-      validFrom: '2026-10-05',
-    },
-  ],
+  // Valores/lotes: ver link de venda (os precos antigos venceram em 07/10/2026
+  // e nao foram reconfirmados) -- sem price aqui de proposito.
+  offers: {
+    '@type': 'Offer',
+    url: LINK_AFILIADO,
+    availability: 'https://schema.org/InStock',
+  },
 }
 
 function ConversionBlock() {
@@ -95,7 +67,7 @@ function ConversionBlock() {
     <div style={{background:'rgba(200,150,60,0.06)',border:'1px solid rgba(200,150,60,0.3)',borderRadius:'var(--radius)',padding:'24px',textAlign:'center'}}>
       <div style={{fontFamily:'var(--font-display)',fontSize:'18px',fontWeight:700,marginBottom:'8px'}}>Ingressos à venda com desconto Direct</div>
       <p style={{fontSize:'14px',color:'var(--text-muted)',lineHeight:1.7,marginBottom:'18px',maxWidth:'520px',marginLeft:'auto',marginRight:'auto'}}>
-        2º lote a partir de R$ 420, com quantidade limitada até 07/10 (ou enquanto durar o estoque). Compre pelo nosso link e o desconto Direct já vem aplicado.
+        Veja no link de compra o lote e os valores em vigor. Comprando pelo nosso link, o desconto Direct já vem aplicado.
       </p>
       <a href={LINK_AFILIADO} target="_blank" rel="noopener noreferrer" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',background:'#C8963C',color:'#1a1205',fontFamily:'var(--font-display)',fontSize:'15px',fontWeight:600,padding:'16px 28px',borderRadius:'8px'}}>
         Comprar com desconto
@@ -124,24 +96,24 @@ const LINEUP = [
 
 const TIERS = [
   {
-    nome: '2º Lote — Open Bar',
-    preco: 'R$ 420',
+    nome: 'Open Bar individual',
+    preco: 'Ver no link',
     unidade: 'por ingresso',
-    nota: 'Até 07/10 ou enquanto durar o lote',
+    nota: 'Lote e valor em vigor no link de compra',
     incluso: ['1 entrada no evento', 'Open bar premium', 'Alimentação paga à parte no Espaço Gourmet'],
   },
   {
     nome: 'Pré-venda Combo',
-    preco: 'R$ 800',
-    unidade: '2 ingressos (R$ 400 cada) — compra mínima de 2',
-    nota: 'Até 07/10 ou enquanto durar o lote',
+    preco: 'Ver no link',
+    unidade: '2 ingressos — compra mínima de 2',
+    nota: 'Lote e valor em vigor no link de compra',
     incluso: ['2 entradas no evento', 'Open bar premium', 'Alimentação paga à parte no Espaço Gourmet'],
   },
   {
     nome: 'Lounge Dining — All Inclusive',
-    preco: 'R$ 920',
+    preco: 'Ver no link',
     unidade: 'por ingresso',
-    nota: 'Até 07/10 ou enquanto durar o lote',
+    nota: 'Lote e valor em vigor no link de compra',
     incluso: ['1 entrada no evento', 'Open bar premium', 'Mesa e cadeira no jantar', 'Jantar servido: couvert, prato principal e sobremesa'],
   },
 ]
@@ -325,7 +297,7 @@ export default function ReveillonLaNuit2027Page() {
         <section style={{maxWidth:'800px',margin:'0 auto',padding:'0 var(--px) 72px'}}>
           <hr style={{border:'none',borderTop:'1px solid var(--border)',marginBottom:'40px'}} />
           <p style={{fontSize:'15px',color:'var(--text-muted)',lineHeight:1.8,marginBottom:'24px',textAlign:'center'}}>
-            O 2º lote do Réveillon La Nuit tem quantidade limitada. Garanta o seu com o desconto da Direct.
+            Os ingressos do Réveillon La Nuit são limitados. Garanta o seu com o desconto da Direct.
           </p>
           <ConversionBlock />
         </section>

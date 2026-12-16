@@ -146,7 +146,7 @@ export default function ReveillonSaoPauloPage() {
               <div key={p.nome} style={{background:'var(--bg2)',border:'1px solid var(--border)',borderRadius:'var(--radius)',overflow:'hidden'}}>
                 {p.foto ? (
                   <div style={{width:'100%',aspectRatio:'4/3',background:'var(--bg3)'}}>
-                    <img src={p.foto} alt={p.nome} style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}} />
+                    <img src={p.foto} alt={`${p.nome}, em São Paulo`} loading="lazy" style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}} />
                   </div>
                 ) : (
                   <div style={{width:'100%',aspectRatio:'4/3',background:'var(--bg3)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'36px'}}>

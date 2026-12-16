@@ -2,6 +2,11 @@ import Link from 'next/link'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 
+export const metadata = {
+  title: 'Página não encontrada | Direct Network',
+  robots: { index: false, follow: true },
+}
+
 export default function NotFound() {
   return (
     <>
@@ -16,7 +21,7 @@ export default function NotFound() {
           </Link>
           <div style={{display:'flex',gap:'20px',flexWrap:'wrap',justifyContent:'center',marginTop:'20px'}}>
             <Link href="/listas" style={{fontSize:'13px',color:'var(--text-muted)',borderBottom:'1px solid var(--border)',paddingBottom:'2px'}}>Listas VIP</Link>
-            <a href="https://www.directclub.com.br" target="_blank" style={{fontSize:'13px',color:'var(--text-muted)',borderBottom:'1px solid var(--border)',paddingBottom:'2px'}}>Direct Club</a>
+            <a href="https://www.directclub.com.br" target="_blank" rel="noopener noreferrer" style={{fontSize:'13px',color:'var(--text-muted)',borderBottom:'1px solid var(--border)',paddingBottom:'2px'}}>Direct Club</a>
             <Link href="/quem-somos" style={{fontSize:'13px',color:'var(--text-muted)',borderBottom:'1px solid var(--border)',paddingBottom:'2px'}}>Quem somos</Link>
           </div>
         </div>

@@ -49,7 +49,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   try {
     const evento = await getEvento(params.slug)
-    if (!evento) return {}
+    if (!evento) return { title: 'Página não encontrada | Direct Network', robots: { index: false, follow: false } }
     const f = evento.fields
     const flyerUrl = f.flyer?.fields?.file?.url
     const dataFormatada = formatarData(f.data, {day:'2-digit',month:'long',year:'numeric'})
@@ -80,12 +80,15 @@ export async function generateMetadata({ params }) {
         images: flyerUrl ? [`https:${flyerUrl}?w=1200&fm=jpg&q=80`] : [],
       },
     }
-  } catch { return {} }
+  } catch (e) {
+    console.error('generateMetadata falhou', params.slug, e)
+    throw e
+  }
 }
 
 export default async function EventoPage({ params }) {
   let evento
-  try { evento = await getEvento(params.slug) } catch { notFound() }
+  evento = await getEvento(params.slug) // erro do CMS propaga (500, nao cacheado) em vez de virar 404 falso
   if (!evento) notFound()
 
   const f = evento.fields
@@ -204,11 +207,11 @@ export default async function EventoPage({ params }) {
 
                   {/* BOTÕES DE COMPRA */}
                   <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
-                    <a href={f.linkAfiliado} target="_blank" style={{display:'flex',alignItems:'center',justifyContent:'center',width:'100%',background:'var(--pink)',color:'#fff',fontFamily:'var(--font-display)',fontSize:'15px',fontWeight:600,padding:'16px',borderRadius:'8px'}}>
+                    <a href={f.linkAfiliado} target="_blank" rel="noopener noreferrer" style={{display:'flex',alignItems:'center',justifyContent:'center',width:'100%',background:'var(--pink)',color:'#fff',fontFamily:'var(--font-display)',fontSize:'15px',fontWeight:600,padding:'16px',borderRadius:'8px'}}>
                       Garantir ingresso com desconto
                     </a>
                     {f.linkPix && (
-                      <a href={f.linkPix} target="_blank" style={{display:'flex',alignItems:'center',justifyContent:'center',width:'100%',background:'#32BCAD',color:'#fff',fontFamily:'var(--font-display)',fontSize:'15px',fontWeight:600,padding:'16px',borderRadius:'8px'}}>
+                      <a href={f.linkPix} target="_blank" rel="noopener noreferrer" style={{display:'flex',alignItems:'center',justifyContent:'center',width:'100%',background:'#32BCAD',color:'#fff',fontFamily:'var(--font-display)',fontSize:'15px',fontWeight:600,padding:'16px',borderRadius:'8px'}}>
                         Pagar no Pix sem taxa
                       </a>
                     )}
@@ -265,7 +268,7 @@ export default async function EventoPage({ params }) {
                   <strong style={{fontFamily:'var(--font-display)',fontSize:'14px',fontWeight:600,display:'block',marginBottom:'3px'}}>Quer receber os próximos antes de todo mundo?</strong>
                   <p style={{fontSize:'12px',color:'var(--text-muted)'}}>Entre no grupo WhatsApp da Direct Network.</p>
                 </div>
-                <a href="https://curt.link/grupo-direct" target="_blank" style={{display:'flex',alignItems:'center',gap:'7px',background:'#25D366',color:'#fff',fontSize:'12px',fontWeight:500,padding:'9px 16px',borderRadius:'6px',whiteSpace:'nowrap'}}>Entrar</a>
+                <a href="https://curt.link/grupo-direct" target="_blank" rel="noopener noreferrer" style={{display:'flex',alignItems:'center',gap:'7px',background:'#25D366',color:'#fff',fontSize:'12px',fontWeight:500,padding:'9px 16px',borderRadius:'6px',whiteSpace:'nowrap'}}>Entrar</a>
               </div>
             </div>
           </div>

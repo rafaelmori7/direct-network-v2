@@ -58,7 +58,7 @@ export default function GrupoPage() {
           {/* GRATUITO — destaque principal */}
           <a
             href="https://curt.link/grupo-direct"
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             style={{display:'block',background:'var(--bg2)',border:'2px solid #25D366',borderRadius:'var(--radius)',padding:'28px 24px',textDecoration:'none',marginBottom:'16px'}}
           >
             <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'10px',marginBottom:'12px'}}>
@@ -89,7 +89,7 @@ export default function GrupoPage() {
           {/* VIP — secundário */}
           <a
             href="https://www.directclub.com.br"
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             style={{display:'block',background:'#0f0a00',border:'1px solid rgba(200,150,60,0.3)',borderRadius:'var(--radius)',padding:'20px 24px',textDecoration:'none',marginTop:'8px'}}
           >
             <div style={{display:'flex',alignItems:'center',gap:'12px'}}>

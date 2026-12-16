@@ -1,4 +1,4 @@
-import { getTodosEventos, getTodasListas, getTodasCortesias } from '../lib/contentful'
+import { getTodosEventos, getTodasListas, getTodasCortesias, eventoPassou } from '../lib/contentful'
 
 export const revalidate = 86400
 
@@ -24,10 +24,9 @@ export default async function sitemap() {
   try { cortesias = await getTodasCortesias() } catch {}
 
   const generoUrls = Array.from(
-    new Set([...eventos, ...listas].map(i => slugify(i.fields.gnero)).filter(Boolean))
+    new Set([...eventos, ...listas].filter(i => !eventoPassou(i.fields.data, agora)).map(i => slugify(i.fields.gnero)).filter(Boolean))
   ).map(genero => ({
     url: `${baseUrl}/festas/${genero}`,
-    lastModified: agora,
     changeFrequency: 'daily',
     priority: 0.6,
   }))
@@ -64,67 +63,56 @@ export default async function sitemap() {
   return [
     {
       url: baseUrl,
-      lastModified: agora,
       changeFrequency: 'daily',
       priority: 1,
     },
     {
       url: `${baseUrl}/quem-somos`,
-      lastModified: agora,
       changeFrequency: 'monthly',
       priority: 0.5,
     },
     {
       url: `${baseUrl}/listas`,
-      lastModified: agora,
       changeFrequency: 'daily',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/carnaval`,
-      lastModified: agora,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/reveillon-sao-paulo`,
-      lastModified: agora,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/virada-estaiada-2027`,
-      lastModified: agora,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/reveillon-sampa-2027`,
-      lastModified: agora,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/reveillon-utopic-2027`,
-      lastModified: agora,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/reveillon-la-nuit-2027`,
-      lastModified: agora,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/cortesia`,
-      lastModified: agora,
       changeFrequency: 'monthly',
       priority: 0.4,
     },
     {
       url: `${baseUrl}/grupo`,
-      lastModified: agora,
       changeFrequency: 'monthly',
       priority: 0.4,
     },
