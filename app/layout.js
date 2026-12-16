@@ -1,5 +1,6 @@
 import './globals.css'
 import { GoogleAnalytics } from '@next/third-parties/google'
+import Script from 'next/script'
 import { Syne, DM_Sans } from 'next/font/google'
 
 const syne = Syne({
@@ -66,6 +67,23 @@ export default function RootLayout({ children }) {
         {children}
       </body>
       <GoogleAnalytics gaId="G-RFHFTJEJ5D" />
+      <Script id="google-ads-tag" strategy="afterInteractive">{`
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('config', 'AW-18637016516');
+        document.addEventListener('click', function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+          if (!a) return;
+          if (/ingresse\.com|sympla\.com\.br|ticket360\.com\.br|eventim\.com\.br|ticketmaster\.com\.br|guicheweb\.com\.br|vaideingresso\.com\.br/i.test(a.href)) {
+            gtag('event', 'conversion', {
+              send_to: 'AW-18637016516/P3ouCP_Om80dEMSb6bZF',
+              value: 1.0,
+              currency: 'BRL',
+              transport_type: 'beacon'
+            });
+          }
+        }, true);
+      `}</Script>
     </html>
   )
 }
