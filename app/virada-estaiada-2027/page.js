@@ -5,7 +5,7 @@ import GoogleAdsCoupon from '../components/GoogleAdsCoupon'
 import { REVEILLONS_SP } from '../../lib/reveillons-sp'
 
 const TITLE = 'Virada Estaiada 2027 | 20% OFF com o Cupom DIRECT20'
-const DESCRIPTION = 'Virada Estaiada 2027 com 20% OFF pelo cupom DIRECT20. BED (Bruninho e Davi), ODDS e DJ Will + Live Sax, open bar premium, open food e queima de fogos no Varanda Estaiada, 31/12 a partir das 19h.'
+const DESCRIPTION = 'Virada Estaiada 2027 com 20% OFF: réveillon open air com vista para a Ponte Estaiada, open bar premium, open food e queima de fogos. Bruninho e Davi, Odds e DJ Will. 31/12 a partir das 19h.'
 const IMAGE_PATH = '/virada-estaiada-2027.jpg'
 const IMAGE_URL = `https://www.directnw.com.br${IMAGE_PATH}`
 const PAGE_PATH = '/virada-estaiada-2027'
@@ -35,7 +35,7 @@ const LINK_GOOGLE_ADS = 'https://cart.ingresse.com/3d4b6ddf-c1ec-4d81-804c-cb893
 const LINK_AFILIADO = 'https://cart.ingresse.com/3d4b6ddf-c1ec-4d81-804c-cb89320d6795/tickets?cod=DIRECT20'
 
 const LINEUP = [
-  { nome: 'BED', detalhe: 'Bruninho e Davi', img: '/virada-estaiada-2027-bed.jpg' },
+  { nome: 'Bruninho e Davi', detalhe: 'BED', img: '/virada-estaiada-2027-bed.jpg' },
   { nome: 'ODDS', detalhe: 'Atração confirmada', img: '/virada-estaiada-2027-odds.jpg' },
   { nome: 'DJ Will', detalhe: '+ Live Sax', img: '/virada-estaiada-2027-dj-will.jpg' },
 ]
@@ -140,6 +140,7 @@ const FICHA = [
   ['Line-up', 'BED (Bruninho e Davi), ODDS e DJ Will + Live Sax. Mais atrações divulgadas em breve'],
   ['Open bar', 'Premium: gin, vodka, whisky, cerveja, vinhos, espumante, shots e softs'],
   ['Open food', 'Antepastos, quentinhos, mesa de frios, ceia, sobremesas e lanchinho da madrugada'],
+  ['Espaço', 'Open air, com vista para a Ponte Estaiada'],
   ['Queima de fogos', 'À meia-noite, com vista para a Ponte Estaiada'],
   ['Mesas', 'Para 4 e 6 pessoas'],
   ['Estacionamento', 'Vendido junto no checkout da Ingresse'],
@@ -178,7 +179,7 @@ export default function ViradaEstaiada2027Page() {
                 31/12 · a partir das 19h · Varanda Estaiada, SP
               </div>
               <div style={{display:'flex',flexWrap:'wrap',justifyContent:'center',gap:'8px',marginBottom:'22px'}}>
-                {['BED', 'ODDS', 'DJ Will + Live Sax', 'Open bar premium', 'Open food', 'Queima de fogos'].map(t => (
+                {['Open air', 'Vista da Ponte Estaiada', 'Open bar premium', 'Open food', 'Queima de fogos', 'Bruninho e Davi', 'Odds', 'DJ Will + Live Sax'].map(t => (
                   <span key={t} style={{fontSize:'12px',fontWeight:600,color:'var(--text-muted)',border:'1px solid var(--border)',background:'rgba(255,255,255,0.03)',padding:'6px 12px',borderRadius:'999px'}}>{t}</span>
                 ))}
               </div>
@@ -194,7 +195,7 @@ export default function ViradaEstaiada2027Page() {
         {/* INTRO */}
         <section style={{...SECTION,paddingBottom:'32px'}}>
           <p style={{...P,fontSize:'16px',marginBottom:'16px'}}>
-            A Virada Estaiada recebe 2027 com a Ponte Estaiada de moldura: show do BED (Bruninho e Davi), ODDS e DJ Will com Live Sax, open bar premium, open food assinado pela Frimesa e queima de fogos à meia-noite. 31 de dezembro, a partir das 19h.
+            A Virada Estaiada recebe 2027 ao ar livre, com a Ponte Estaiada de moldura: open bar premium, open food assinado pela Frimesa, queima de fogos à meia-noite e shows de Bruninho e Davi, Odds e DJ Will com Live Sax. 31 de dezembro, a partir das 19h.
           </p>
           <p style={{...P,fontSize:'16px'}}>
             Com o cupom <strong style={{color:'var(--text)'}}>DIRECT20</strong> você garante <strong style={{color:'var(--text)'}}>20% OFF</strong> no ingresso e nas mesas.
