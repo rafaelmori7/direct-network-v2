@@ -94,7 +94,7 @@ export default function Carnaval() {
             style={{ border: '1px solid #2a2a2a', borderRadius: 16, overflow: 'hidden', background: '#111', display: 'flex', flexDirection: 'column' }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={e.flyer} alt={`Flyer do ${e.nome}: ${e.datas}, ${e.local}, São Paulo`} width={1080} height={1350} {...(i === 0 ? { fetchPriority: 'high' } : { loading: 'lazy' })} style={{ width: '100%', aspectRatio: '4 / 5', objectFit: 'cover', display: 'block' }} />
+            <img src={e.flyer} alt={`Flyer do ${e.nome}: ${e.datas}, ${e.local}, São Paulo`} width={1080} height={1350} {...(i === 0 ? { fetchPriority: 'high' } : { loading: 'lazy' })} style={{ width: '100%', height: 'auto', aspectRatio: '4 / 5', objectFit: 'cover', display: 'block', flexShrink: 0 }} />
             <div style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
               <h2 style={{ margin: 0, fontSize: 24 }}>{e.nome}</h2>
               <div style={{ color: 'var(--pink)', fontWeight: 700 }}>{e.datas}</div>
