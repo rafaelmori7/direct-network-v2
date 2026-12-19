@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Nav from '../components/Nav'
 import Footer from '../components/Footer'
+import GoogleAdsCoupon from '../components/GoogleAdsCoupon'
 import { REVEILLONS_SP } from '../../lib/reveillons-sp'
 
 const TITLE = 'Virada Estaiada 2027 | 20% OFF com o Cupom DIRECT20'
@@ -30,6 +31,7 @@ export const metadata = {
   },
 }
 
+const LINK_GOOGLE_ADS = 'https://cart.ingresse.com/3d4b6ddf-c1ec-4d81-804c-cb89320d6795/tickets?coupon=VIRADA20'
 const LINK_AFILIADO = 'https://cart.ingresse.com/3d4b6ddf-c1ec-4d81-804c-cb89320d6795/tickets?cod=DIRECT20'
 
 const LINEUP = [
@@ -323,6 +325,7 @@ export default function ViradaEstaiada2027Page() {
         </section>
       </main>
       <Footer />
+      <GoogleAdsCoupon storageKey="gads-virada-estaiada" fromCode="DIRECT20" toCode="VIRADA20" linkMatch="3d4b6ddf-c1ec-4d81-804c-cb89320d6795" toHref={LINK_GOOGLE_ADS} />
     </>
   )
 }
