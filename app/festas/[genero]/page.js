@@ -1,4 +1,5 @@
 import { getTodosEventos, getTodasListas, eventoPassou } from '../../../lib/contentful'
+import { hrefEvento } from '../../../lib/evento-destinos'
 import Nav from '../../components/Nav'
 import Footer from '../../components/Footer'
 import Breadcrumbs from '../../components/Breadcrumbs'
@@ -81,7 +82,7 @@ export async function generateMetadata({ params }) {
 function Card({ item }) {
   const f = item.fields
   const flyerUrl = f.flyer?.fields?.file?.url
-  const href = item.tipo === 'lista' ? `/listas/${f.slug}` : `/eventos/${f.slug}`
+  const href = item.tipo === 'lista' ? `/listas/${f.slug}` : hrefEvento(f.slug)
   const passou = eventoPassou(f.data)
   const ehLista = item.tipo === 'lista'
 

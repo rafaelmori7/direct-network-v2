@@ -1,4 +1,5 @@
 import { getTodosEventos, getTodasListas, getTodasCortesias, eventoPassou } from '../lib/contentful'
+import { EVENTO_DESTINOS } from '../lib/evento-destinos'
 
 export const revalidate = 86400
 
@@ -31,7 +32,7 @@ export default async function sitemap() {
     priority: 0.6,
   }))
 
-  const eventoUrls = eventos.map(e => {
+  const eventoUrls = eventos.filter(e => !EVENTO_DESTINOS[e.fields.slug]).map(e => {
     const passou = new Date(e.fields.data) < agora
     return {
       url: `${baseUrl}/eventos/${e.fields.slug}`,
