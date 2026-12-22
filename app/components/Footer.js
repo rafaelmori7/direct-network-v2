@@ -11,6 +11,7 @@ export default function Footer() {
         <Link href="/carnaval" style={{fontSize:'12px',color:'var(--text-faint)'}}>Carnaval 2027</Link>
         <Link href="/virada-estaiada-2027" style={{fontSize:'12px',color:'var(--text-faint)'}}>Réveillon 2027</Link>
         <Link href="/grupo" style={{fontSize:'12px',color:'var(--text-faint)'}}>Entrar no grupo</Link>
+        <a href="https://whatsapp.com/channel/0029VbF9KQlBlHpYTGPkrT2h" target="_blank" rel="noopener noreferrer" style={{fontSize:'12px',color:'var(--text-faint)'}}>Canal do WhatsApp</a>
         <Link href="/quem-somos" style={{fontSize:'12px',color:'var(--text-faint)'}}>Quem somos</Link>
         <a href="https://www.directclub.com.br" target="_blank" rel="noopener noreferrer" style={{fontSize:'12px',color:'var(--text-faint)'}}>Direct Club</a>
       </div>

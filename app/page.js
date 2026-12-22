@@ -95,7 +95,7 @@ export default async function Home() {
         <div className="banner-flex" style={{margin:'0 var(--px) 40px',background:'var(--bg2)',border:'1px solid var(--border)',borderRadius:'var(--radius)',padding:'20px'}}>
           <div>
             <strong style={{fontFamily:'var(--font-display)',fontSize:'15px',fontWeight:600,display:'block',marginBottom:'4px'}}>Receba os próximos eventos em primeira mão</strong>
-            <p style={{fontSize:'13px',color:'var(--text-muted)'}}>Entre no grupo e nunca perca uma festa com desconto.</p>
+            <p style={{fontSize:'13px',color:'var(--text-muted)'}}>Entre no grupo e nunca perca uma festa com desconto. Ou <a href="https://whatsapp.com/channel/0029VbF9KQlBlHpYTGPkrT2h" target="_blank" rel="noopener noreferrer" style={{color:'#25D366',fontWeight:600}}>siga o canal</a>.</p>
           </div>
           <a href="https://curt.link/grupo-direct" target="_blank" rel="noopener noreferrer" style={{display:'flex',alignItems:'center',gap:'8px',background:'#25D366',color:'#fff',fontSize:'13px',fontWeight:500,padding:'11px 20px',borderRadius:'6px',whiteSpace:'nowrap',flexShrink:0}}>
             Entrar no grupo

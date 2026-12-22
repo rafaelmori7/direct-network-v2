@@ -78,6 +78,9 @@ export default function GrupoPage() {
               Entrar no grupo grátis
             </div>
           </a>
+          <p style={{fontSize:'13px',color:'var(--text-muted)',textAlign:'center',marginBottom:'24px'}}>
+            Prefere só acompanhar? <a href="https://whatsapp.com/channel/0029VbF9KQlBlHpYTGPkrT2h" target="_blank" rel="noopener noreferrer" style={{color:'#25D366',fontWeight:600}}>Siga o canal do WhatsApp</a>.
+          </p>
 
           {/* Divisor */}
           <div style={{display:'flex',alignItems:'center',gap:'12px',margin:'8px 0'}}>
