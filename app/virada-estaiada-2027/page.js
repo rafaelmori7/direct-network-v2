@@ -32,6 +32,7 @@ export const metadata = {
 }
 
 const LINK_GOOGLE_ADS = 'https://cart.ingresse.com/3d4b6ddf-c1ec-4d81-804c-cb89320d6795/tickets?coupon=VIRADA20'
+const LINK_PIX = 'https://curt.link/pix-virada'
 const LINK_AFILIADO = 'https://cart.ingresse.com/3d4b6ddf-c1ec-4d81-804c-cb89320d6795/tickets?cod=DIRECT20'
 
 const LINEUP = [
@@ -111,6 +112,14 @@ function OffBadge({ size = 'md' }) {
   )
 }
 
+function PixButton({ full = false }) {
+  return (
+    <a href={LINK_PIX} target="_blank" rel="noopener noreferrer" style={{display:full?'flex':'inline-flex',alignItems:'center',justifyContent:'center',gap:'8px',width:full?'100%':'auto',maxWidth:full?'380px':'none',margin:full?'0 auto 10px':'0',background:'transparent',color:'#32BCAD',border:'2px solid #32BCAD',fontFamily:'var(--font-display)',fontSize:'15px',fontWeight:700,padding:'14px 24px',borderRadius:'10px'}}>
+      Pix sem taxa com 20% de desconto
+    </a>
+  )
+}
+
 function ConversionBlock() {
   return (
     <div style={{background:'rgba(233,30,140,0.05)',border:'1px solid rgba(233,30,140,0.25)',borderRadius:'var(--radius)',padding:'28px 24px',textAlign:'center'}}>
@@ -122,6 +131,7 @@ function ConversionBlock() {
       <a href={LINK_AFILIADO} target="_blank" rel="noopener noreferrer" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',background:'var(--pink)',color:'#fff',fontFamily:'var(--font-display)',fontSize:'15px',fontWeight:600,padding:'16px 28px',borderRadius:'8px'}}>
         Comprar com 20% OFF
       </a>
+      <div style={{marginTop:'12px'}}><PixButton /></div>
     </div>
   )
 }
@@ -194,6 +204,7 @@ export default function ViradaEstaiada2027Page() {
               <a href={LINK_AFILIADO} target="_blank" rel="noopener noreferrer" style={{display:'flex',alignItems:'center',justifyContent:'center',width:'100%',maxWidth:'380px',margin:'0 auto 10px',background:'var(--pink)',color:'#fff',fontFamily:'var(--font-display)',fontSize:'16px',fontWeight:700,padding:'17px 28px',borderRadius:'10px'}}>
                 Comprar com 20% OFF
               </a>
+              <PixButton full />
               <div style={{fontSize:'12px',color:'var(--text-faint)'}}>Cupom DIRECT20 já aplicado no link · ingressos e mesas</div>
             </div>
           </div>
