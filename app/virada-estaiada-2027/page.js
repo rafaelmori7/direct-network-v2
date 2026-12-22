@@ -40,6 +40,13 @@ const LINEUP = [
   { nome: 'DJ Will', detalhe: '+ Live Sax', img: '/virada-estaiada-2027-dj-will.jpg' },
 ]
 
+const INCLUSO = [
+  ['Open air', 'Festa ao ar livre, com a Ponte Estaiada de cenário para a virada.'],
+  ['Open bar premium', 'Gin, vodka e whisky premium, vinhos e espumante a noite toda.'],
+  ['Open food', 'Ceia completa e antepastos assinados pela Frimesa.'],
+  ['Queima de fogos', 'Contagem regressiva com fogos à meia-noite e vista da ponte.'],
+]
+
 const OPEN_BAR = [
   ['Destilados', 'Gin premium, vodka premium, whisky premium e cerveja premium'],
   ['Vinhos', 'Branco, rosé, tinto e espumante'],
@@ -179,7 +186,7 @@ export default function ViradaEstaiada2027Page() {
                 31/12 · a partir das 19h · Varanda Estaiada, SP
               </div>
               <div style={{display:'flex',flexWrap:'wrap',justifyContent:'center',gap:'8px',marginBottom:'22px'}}>
-                {['Open air', 'Vista da Ponte Estaiada', 'Open bar premium', 'Open food', 'Queima de fogos', 'Bruninho e Davi', 'Odds', 'DJ Will + Live Sax'].map(t => (
+                {['Open air', 'Vista da Ponte Estaiada', 'Open bar premium', 'Open food', 'Queima de fogos'].map(t => (
                   <span key={t} style={{fontSize:'12px',fontWeight:600,color:'var(--text-muted)',border:'1px solid var(--border)',background:'rgba(255,255,255,0.03)',padding:'6px 12px',borderRadius:'999px'}}>{t}</span>
                 ))}
               </div>
@@ -195,11 +202,24 @@ export default function ViradaEstaiada2027Page() {
         {/* INTRO */}
         <section style={{...SECTION,paddingBottom:'32px'}}>
           <p style={{...P,fontSize:'16px',marginBottom:'16px'}}>
-            A Virada Estaiada recebe 2027 ao ar livre, com a Ponte Estaiada de moldura: open bar premium, open food assinado pela Frimesa, queima de fogos à meia-noite e shows de Bruninho e Davi, Odds e DJ Will com Live Sax. 31 de dezembro, a partir das 19h.
+            Virada ao ar livre, com a Ponte Estaiada de moldura. Open bar premium e open food a noite toda, queima de fogos à meia-noite e trilha de Bruninho e Davi, Odds e DJ Will com Live Sax. 31 de dezembro, a partir das 19h.
           </p>
           <p style={{...P,fontSize:'16px'}}>
             Com o cupom <strong style={{color:'var(--text)'}}>DIRECT20</strong> você garante <strong style={{color:'var(--text)'}}>20% OFF</strong> no ingresso e nas mesas.
           </p>
+        </section>
+
+        {/* TUDO INCLUSO */}
+        <section id="incluso" style={{...SECTION,paddingBottom:'40px'}}>
+          <h2 style={H2}>Tudo incluso no ingresso</h2>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(170px,1fr))',gap:'10px'}}>
+            {INCLUSO.map(([titulo, texto]) => (
+              <div key={titulo} style={{background:'var(--bg2)',border:'1px solid rgba(200,150,60,0.3)',borderRadius:'var(--radius)',padding:'16px'}}>
+                <div style={{fontFamily:'var(--font-display)',fontSize:'16px',fontWeight:700,color:'#C8963C',marginBottom:'6px'}}>{titulo}</div>
+                <div style={{fontSize:'13px',color:'var(--text-muted)',lineHeight:1.6}}>{texto}</div>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* CONVERSÃO */}
@@ -207,10 +227,28 @@ export default function ViradaEstaiada2027Page() {
           <ConversionBlock />
         </section>
 
+        {/* CARDÁPIO */}
+        <section id="cardapio" style={SECTION}>
+          <hr style={{border:'none',borderTop:'1px solid var(--border)',marginBottom:'40px'}} />
+          <h2 style={H2}>Cardápio do open bar e open food</h2>
+          <h3 id="openbar" style={{fontFamily:'var(--font-display)',fontSize:'18px',fontWeight:700,marginBottom:'12px',scrollMarginTop:'90px'}}>Menu open bar</h3>
+          <div style={{marginBottom:'28px'}}><MenuList items={OPEN_BAR} /></div>
+
+          <h3 id="openfood" style={{fontFamily:'var(--font-display)',fontSize:'18px',fontWeight:700,marginBottom:'4px',scrollMarginTop:'90px'}}>Menu open food</h3>
+          <p style={{fontSize:'13px',color:'var(--text-faint)',marginBottom:'12px'}}>Cardápio by Frimesa</p>
+          <div style={{marginBottom:'24px'}}><MenuList items={OPEN_FOOD} /></div>
+
+          <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'10px'}}>
+            {MENU_IMGS.map(([src, alt]) => (
+              <img key={src} src={src} alt={alt} loading="lazy" style={{width:'100%',height:'auto',display:'block',borderRadius:'var(--radius)',border:'1px solid var(--border)'}} />
+            ))}
+          </div>
+        </section>
+
         {/* LINE-UP */}
         <section id="lineup" style={SECTION}>
-          <hr style={{border:'none',borderTop:'1px solid var(--border)',marginBottom:'40px'}} />
           <h2 style={H2}>Line-up</h2>
+          <p style={{...P,marginBottom:'20px'}}>A trilha da virada, enquanto o open bar e o open food rolam a noite toda.</p>
           <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'10px'}}>
             {LINEUP.map(a => (
               <div key={a.nome} style={{background:'var(--bg2)',border:'1px solid var(--border)',borderRadius:'var(--radius)',overflow:'hidden'}}>
@@ -224,27 +262,6 @@ export default function ViradaEstaiada2027Page() {
           </div>
           <div style={{marginTop:'14px',textAlign:'center',fontFamily:'var(--font-display)',fontSize:'15px',fontWeight:600,color:'#C8963C',background:'rgba(200,150,60,0.08)',border:'1px dashed rgba(200,150,60,0.4)',borderRadius:'var(--radius)',padding:'14px'}}>
             + atrações divulgadas em breve
-          </div>
-        </section>
-
-        {/* O QUE ESTÁ INCLUSO */}
-        <section id="incluso" style={SECTION}>
-          <h2 style={H2}>O que está incluso</h2>
-          <p style={{...P,marginBottom:'24px'}}>
-            O ingresso inclui open bar premium e open food a noite toda, além da queima de fogos à meia-noite com vista para a Ponte Estaiada.
-          </p>
-
-          <h3 id="openbar" style={{fontFamily:'var(--font-display)',fontSize:'18px',fontWeight:700,marginBottom:'12px',scrollMarginTop:'90px'}}>Menu open bar</h3>
-          <div style={{marginBottom:'28px'}}><MenuList items={OPEN_BAR} /></div>
-
-          <h3 id="openfood" style={{fontFamily:'var(--font-display)',fontSize:'18px',fontWeight:700,marginBottom:'4px',scrollMarginTop:'90px'}}>Menu open food</h3>
-          <p style={{fontSize:'13px',color:'var(--text-faint)',marginBottom:'12px'}}>Cardápio by Frimesa</p>
-          <div style={{marginBottom:'24px'}}><MenuList items={OPEN_FOOD} /></div>
-
-          <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'10px'}}>
-            {MENU_IMGS.map(([src, alt]) => (
-              <img key={src} src={src} alt={alt} loading="lazy" style={{width:'100%',height:'auto',display:'block',borderRadius:'var(--radius)',border:'1px solid var(--border)'}} />
-            ))}
           </div>
         </section>
 
