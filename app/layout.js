@@ -75,7 +75,9 @@ export default function RootLayout({ children }) {
         document.addEventListener('click', function (e) {
           var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
           if (!a) return;
-          if (/ingresse\.com|sympla\.com\.br|ticket360\.com\.br|eventim\.com\.br|ticketmaster\.com\.br|guicheweb\.com\.br|vaideingresso\.com\.br|curt\.link\/pix-virada/i.test(a.href)) {
+          var h = (a.href || '').toLowerCase();
+          var alvos = ['ingresse.com', 'sympla.com.br', 'ticket360.com.br', 'eventim.com.br', 'ticketmaster.com.br', 'guicheweb.com.br', 'vaideingresso.com.br', 'curt.link/pix-virada'];
+          if (alvos.some(function (d) { return h.indexOf(d) !== -1; })) {
             gtag('event', 'conversion', {
               send_to: 'AW-18637016516/P3ouCP_Om80dEMSb6bZF',
               value: 1.0,
