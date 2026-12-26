@@ -8,6 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@next/third-parties": "^14.2.3",
     "contentful": "^10.15.1",
     "next": "14.2.35",

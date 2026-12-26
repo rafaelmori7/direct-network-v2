@@ -5,6 +5,8 @@ import MarkdownContent from '../../components/MarkdownContent'
 import Breadcrumbs from '../../components/Breadcrumbs'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { eventoCorrespondente, getEventosDesistencia } from '../../../lib/desistencia'
+import { RevendaSeguraEvento } from '../../components/RevendaSegura'
 
 export const revalidate = 86400
 
@@ -99,6 +101,7 @@ export default async function EventoPage({ params }) {
   const horario = formatarHorario(f.data)
   const passou = eventoPassou(f.data)
   const lineup = parseLineup(f.lineup)
+  const revenda = passou ? null : eventoCorrespondente(await getEventosDesistencia(), f.nome, f.data)
 
   const schema = {
     '@context': 'https://schema.org',
@@ -222,6 +225,9 @@ export default async function EventoPage({ params }) {
                       Os ingressos do {f.nome} são vendidos pela {f.plataforma}. Comprando pelo link da Direct, o cupom DIRECT já vem aplicado.
                     </p>
                   )}
+
+                  {/* Mesmo evento à venda na Desistência (revenda segura parceira) */}
+                  <RevendaSeguraEvento evento={revenda} />
                 </>
               )}
 

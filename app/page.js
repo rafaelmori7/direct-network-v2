@@ -3,6 +3,8 @@ import Footer from './components/Footer'
 import EventsGrid from './components/EventsGrid'
 import Link from 'next/link'
 import { getEventos, getTodosEventos, getTodasListas } from '../lib/contentful'
+import { getEventosDesistencia, ordenarParaVitrine } from '../lib/desistencia'
+import RevendaSegura from './components/RevendaSegura'
 
 export const revalidate = 3600
 
@@ -38,6 +40,8 @@ export default async function Home() {
   } catch (e) {
     generos = []
   }
+
+  const revenda = ordenarParaVitrine(await getEventosDesistencia()).slice(0, 6)
 
   return (
     <>
@@ -90,6 +94,9 @@ export default async function Home() {
 
         {/* EVENTS COM FILTRO */}
         <EventsGrid eventos={eventos} />
+
+        {/* REVENDA SEGURA (eventos à venda na Desistência) */}
+        <RevendaSegura eventos={revenda} />
 
         {/* WPP BANNER */}
         <div className="banner-flex" style={{margin:'0 var(--px) 40px',background:'var(--bg2)',border:'1px solid var(--border)',borderRadius:'var(--radius)',padding:'20px'}}>

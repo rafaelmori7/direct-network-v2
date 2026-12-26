@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Cadastro de eventos (/admin/eventos): print e flyer vão no formulário (até 4 MB cada).
+  experimental: {
+    serverActions: { bodySizeLimit: '5mb' },
+  },
   images: {
     remotePatterns: [
       {
