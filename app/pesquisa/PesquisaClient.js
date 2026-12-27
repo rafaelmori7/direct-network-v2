@@ -20,6 +20,8 @@ const S = {
   h1: { fontFamily: 'var(--font-display)', fontSize: 'clamp(26px,6vw,36px)', fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.02em', marginBottom: 10 },
   p: { fontSize: 15, color: 'var(--text-muted)', lineHeight: 1.6 },
   label: { display: 'block', fontSize: 14, fontWeight: 600, margin: '26px 0 10px' },
+  multi: { fontWeight: 400, color: 'var(--text-muted)', fontSize: 13 },
+  area: { width: '100%', minHeight: 110, background: '#1d1d1d', border: '2px solid var(--pink)', borderRadius: 10, color: '#fff', fontSize: 16, padding: '14px', fontFamily: 'inherit', lineHeight: 1.5, resize: 'vertical' },
   hint: { fontSize: 12, color: 'var(--text-faint)', marginTop: 6 },
   input: { width: '100%', background: 'var(--bg2)', border: '1px solid var(--border-hover)', borderRadius: 8, color: '#fff', fontSize: 16, padding: '13px 14px', fontFamily: 'inherit' },
   chips: { display: 'flex', flexWrap: 'wrap', gap: 8 },
@@ -71,27 +73,33 @@ function Opcoes({ opcoes, valor, onChange, multi }) {
 export default function PesquisaClient() {
   const [etapa, setEtapa] = useState('form')
   const [d, setD] = useState({
-    nome: '', contato: '', estilos: [], casas: [], festas: '', frequencia: '', gasto: '',
+    nome: '', email: '', telefone: '', estilos: [], casas: [], festas: '', frequencia: '', gasto: '',
     nps: null, gosta: '', melhorar: '', canal: [], site: '',
   })
   const [erro, setErro] = useState('')
   const [enviando, setEnviando] = useState(false)
   const set = (k) => (v) => setD((x) => ({ ...x, [k]: v }))
 
-  function contatoValido(c) {
-    const t = c.trim()
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t) || t.replace(/\D/g, '').length >= 10
-  }
+  const emailValido = (t) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t.trim())
+  const telValido = (t) => t.replace(/\D/g, '').length >= 10
 
   async function enviar() {
     setErro('')
     if (d.site) return // honeypot (robôs)
-    if (CONTATO_OBRIGATORIO && !contatoValido(d.contato)) {
-      setErro('Informe um WhatsApp (com DDD) ou e-mail válido.')
+    if (!d.nome.trim()) {
+      setErro('Informe seu primeiro nome.')
       return
     }
-    if (d.contato.trim() && !contatoValido(d.contato)) {
-      setErro('WhatsApp ou e-mail inválido. Confira e tente de novo.')
+    if (CONTATO_OBRIGATORIO && !d.email.trim() && !d.telefone.trim()) {
+      setErro('Informe pelo menos o e-mail ou o telefone.')
+      return
+    }
+    if (d.email.trim() && !emailValido(d.email)) {
+      setErro('E-mail inválido. Confira e tente de novo.')
+      return
+    }
+    if (d.telefone.trim() && !telValido(d.telefone)) {
+      setErro('Telefone inválido. Use DDD + número.')
       return
     }
     if (d.nps === null) {
@@ -109,7 +117,7 @@ export default function PesquisaClient() {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ ...d, site: undefined, origem, enviadoEm: new Date().toISOString() }),
+        body: JSON.stringify({ ...d, site: undefined, contato: [d.email.trim(), d.telefone.trim()].filter(Boolean).join(' | '), origem, enviadoEm: new Date().toISOString() }),
       })
       evento('pesquisa_enviada', { origem })
       setEtapa('obrigado')
@@ -127,21 +135,24 @@ export default function PesquisaClient() {
       <h1 style={S.h1}>Ajude a Direct a melhorar 💜</h1>
       <p style={S.p}>São cerca de 2 minutos. Suas respostas ajudam a gente a trazer as festas e os benefícios que você realmente quer.</p>
 
-      <label style={S.label}>Seu primeiro nome</label>
+      <label style={S.label}>Seu primeiro nome *</label>
       <input style={S.input} value={d.nome} onChange={(e) => set('nome')(e.target.value)} autoComplete="given-name" />
 
-      <label style={S.label}>Seu WhatsApp (com DDD) ou e-mail{CONTATO_OBRIGATORIO ? ' *' : ''}</label>
-      <input style={S.input} value={d.contato} onChange={(e) => set('contato')(e.target.value)} inputMode="email" autoComplete="email" placeholder="(11) 99999-9999 ou nome@email.com" />
-      <div style={S.hint}>Usamos para enviar as novidades e ofertas que combinam com você.</div>
+      <label style={S.label}>Seu e-mail{CONTATO_OBRIGATORIO ? ' *' : ''}</label>
+      <input style={S.input} type="email" value={d.email} onChange={(e) => set('email')(e.target.value)} inputMode="email" autoComplete="email" placeholder="nome@email.com" />
 
-      <label style={S.label}>Quais estilos de música você curte?</label>
+      <label style={S.label}>Seu telefone / WhatsApp (com DDD){CONTATO_OBRIGATORIO ? ' *' : ''}</label>
+      <input style={S.input} type="tel" value={d.telefone} onChange={(e) => set('telefone')(e.target.value)} inputMode="tel" autoComplete="tel" placeholder="(11) 99999-9999" />
+      <div style={S.hint}>Preencha pelo menos um dos dois. Usamos para enviar as novidades e ofertas que combinam com você.</div>
+
+      <label style={S.label}>Quais estilos de música você curte? <span style={S.multi}>(pode escolher mais de um)</span></label>
       <Opcoes multi opcoes={ESTILOS} valor={d.estilos} onChange={set('estilos')} />
 
-      <label style={S.label}>Em quais dessas casas você já foi?</label>
+      <label style={S.label}>Em quais dessas casas você já foi? <span style={S.multi}>(pode escolher mais de uma)</span></label>
       <Opcoes multi opcoes={CASAS} valor={d.casas} onChange={set('casas')} />
 
-      <label style={S.label}>Qual ou quais festas você foi e mais gostou?</label>
-      <textarea style={{ ...S.input, minHeight: 80 }} value={d.festas} onChange={(e) => set('festas')(e.target.value)} />
+      <label style={S.label}>Se você lembrar, qual ou quais festas você foi e mais gostou?</label>
+      <textarea style={S.area} placeholder="Escreva aqui o nome das festas…" value={d.festas} onChange={(e) => set('festas')(e.target.value)} />
 
       <label style={S.label}>Com que frequência você sai?</label>
       <Opcoes opcoes={FREQUENCIA} valor={d.frequencia} onChange={set('frequencia')} />
@@ -159,12 +170,12 @@ export default function PesquisaClient() {
       </div>
 
       <label style={S.label}>O que você mais gosta na Direct?</label>
-      <textarea style={{ ...S.input, minHeight: 80 }} value={d.gosta} onChange={(e) => set('gosta')(e.target.value)} />
+      <textarea style={S.area} placeholder="Escreva aqui…" value={d.gosta} onChange={(e) => set('gosta')(e.target.value)} />
 
       <label style={S.label}>O que a gente poderia melhorar?</label>
-      <textarea style={{ ...S.input, minHeight: 80 }} value={d.melhorar} onChange={(e) => set('melhorar')(e.target.value)} />
+      <textarea style={S.area} placeholder="Escreva aqui…" value={d.melhorar} onChange={(e) => set('melhorar')(e.target.value)} />
 
-      <label style={S.label}>Como prefere receber as novidades?</label>
+      <label style={S.label}>Como prefere receber as novidades? <span style={S.multi}>(pode escolher mais de uma opção)</span></label>
       <Opcoes multi opcoes={CANAIS} valor={d.canal} onChange={set('canal')} />
 
       {/* honeypot: invisível para pessoas */}
@@ -222,14 +233,6 @@ function Obrigado() {
       <p style={S.p}>Estamos preparando algo especial para você que respondeu e contribuiu para nossa melhoria.</p>
 
       <div style={S.card}>
-        <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 6 }}>Quer vantagens o ano todo?</div>
-        <p style={{ ...S.p, fontSize: 14, marginBottom: 14 }}>Conheça o Direct Club, o nosso acesso VIP.</p>
-        <a href={LINK_CLUB} target="_blank" rel="noopener noreferrer" onClick={() => evento('pesquisa_club_click')} style={{ ...S.btnPink, background: '#C8963C' }}>
-          Conhecer o Direct Club
-        </a>
-      </div>
-
-      <div style={S.card}>
         <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 6 }}>Quer contribuir com a Direct?</div>
         <p style={{ ...S.p, fontSize: 14, marginBottom: 16 }}>
           A Direct é gratuita para você o ano todo. Se ela te ajudou a economizar ou a achar uma festa boa, você pode fazer uma contribuição voluntária de qualquer valor para a gente continuar. É totalmente opcional e não muda nada no seu acesso.
@@ -257,7 +260,17 @@ function Obrigado() {
         )}
       </div>
 
-      <p style={{ ...S.hint, textAlign: 'center', marginTop: 24 }}>Obrigado por fazer parte da Direct. Até a próxima festa!</p>
+      <div style={S.card}>
+        <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 6 }}>Quer vantagens o ano todo?</div>
+        <p style={{ ...S.p, fontSize: 14, marginBottom: 14 }}>Conheça o Direct Club, o nosso acesso VIP.</p>
+        <a href={LINK_CLUB} target="_blank" rel="noopener noreferrer" onClick={() => evento('pesquisa_club_click')} style={{ ...S.btnPink, background: '#C8963C' }}>
+          Conhecer o Direct Club
+        </a>
+      </div>
+
+      <p style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 700, textAlign: 'center', marginTop: 36, lineHeight: 1.3 }}>
+        Obrigado por fazer parte da Direct. <span style={{ color: 'var(--pink)' }}>Até a próxima festa!</span>
+      </p>
     </main>
   )
 }
