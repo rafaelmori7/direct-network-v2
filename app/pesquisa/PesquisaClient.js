@@ -4,7 +4,7 @@ import QRCode from 'qrcode'
 import { gerarPix } from '../../lib/pix'
 
 // Cole aqui a URL do app da web do Google Apps Script (termina em /exec).
-const SCRIPT_URL = ''
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyf9Icimw-rWwlpwco9ZxX_h8BwO9lzjcv3vyPac5aDmGBXvYj0Wr4Pq0ib_yVGKbsojQ/exec'
 const CONTATO_OBRIGATORIO = true
 const LINK_CLUB = 'https://www.directclub.com.br'
 
