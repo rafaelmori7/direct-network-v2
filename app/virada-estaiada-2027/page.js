@@ -124,9 +124,9 @@ function ConversionBlock() {
   return (
     <div style={{background:'rgba(233,30,140,0.05)',border:'1px solid rgba(233,30,140,0.25)',borderRadius:'var(--radius)',padding:'28px 24px',textAlign:'center'}}>
       <div style={{marginBottom:'14px'}}><OffBadge size="lg" /></div>
-      <div style={{fontFamily:'var(--font-display)',fontSize:'18px',fontWeight:700,marginBottom:'8px'}}>Ingressos e mesas com 20% OFF</div>
+      <div style={{fontFamily:'var(--font-display)',fontSize:'18px',fontWeight:700,marginBottom:'8px'}}>Ingressos com 20% OFF</div>
       <p style={{fontSize:'14px',color:'var(--text-muted)',lineHeight:1.7,marginBottom:'18px',maxWidth:'520px',marginLeft:'auto',marginRight:'auto'}}>
-        Compre pelo nosso link e o cupom <strong>DIRECT20</strong> já vem aplicado no ingresso e nas mesas para 4 e 6 pessoas. Também funciona digitando <strong>DIRECT20</strong> no checkout.
+        Compre pelo nosso link e o cupom <strong>DIRECT20</strong> já vem aplicado no ingresso. Também funciona digitando <strong>DIRECT20</strong> no checkout.
       </p>
       <a href={LINK_AFILIADO} target="_blank" rel="noopener noreferrer" style={{display:'inline-flex',alignItems:'center',justifyContent:'center',background:'var(--pink)',color:'#fff',fontFamily:'var(--font-display)',fontSize:'15px',fontWeight:600,padding:'16px 28px',borderRadius:'8px'}}>
         Comprar com 20% OFF
@@ -170,10 +170,10 @@ const FAQ = [
   ['Quando é a Virada Estaiada 2027?', 'Dia 31 de dezembro de 2026, a partir das 19h.'],
   ['Onde é a Virada Estaiada?', 'No Varanda Estaiada, na Av. Dr. Chucri Zaidan, 155, Vila Cordeiro, São Paulo.'],
   ['Quem toca na Virada Estaiada 2027?', 'BED (Bruninho e Davi), ODDS e DJ Will com Live Sax. Mais atrações serão divulgadas em breve.'],
-  ['Tem cupom de desconto para a Virada Estaiada?', 'Sim. O cupom DIRECT20 dá 20% OFF no ingresso e nas mesas. Pelo link da Direct ele já vem aplicado, e também funciona digitado no checkout.'],
+  ['Tem cupom de desconto para a Virada Estaiada?', 'Sim. O cupom DIRECT20 dá 20% OFF no ingresso. O desconto não vale para as mesas. Pelo link da Direct ele já vem aplicado, e também funciona digitado no checkout.'],
   ['O que tem no open bar?', 'Gin, vodka, whisky e cerveja premium, vinhos branco, rosé e tinto, espumante, licores, tequilas, água, refrigerantes, tônica e sucos.'],
   ['O que tem no open food?', 'Antepastos, quentinhos, mesa de frios, ceia completa com opções vegetarianas, sobremesas e lanchinho da madrugada, com cardápio da Frimesa.'],
-  ['Tem mesa?', 'Sim. Há mesas para 4 e 6 pessoas, também com 20% OFF pelo cupom DIRECT20.'],
+  ['Tem mesa?', 'Sim. Há mesas para 4 e 6 pessoas, vendidas no mesmo checkout do ingresso. O cupom não vale para as mesas.'],
   ['Tem estacionamento?', 'Sim. O estacionamento é vendido no mesmo checkout da Ingresse, junto com o ingresso.'],
   ['O preço muda?', 'Sim, o valor sobe a cada virada de lote. O preço atualizado, já com o desconto, aparece no checkout.'],
 ]
@@ -205,7 +205,7 @@ export default function ViradaEstaiada2027Page() {
                 Comprar com 20% OFF
               </a>
               <PixButton full />
-              <div style={{fontSize:'12px',color:'var(--text-faint)'}}>Cupom DIRECT20 já aplicado no link · ingressos e mesas</div>
+              <div style={{fontSize:'12px',color:'var(--text-faint)'}}>Cupom DIRECT20 já aplicado no link · válido para ingressos</div>
             </div>
           </div>
         </section>
@@ -216,7 +216,7 @@ export default function ViradaEstaiada2027Page() {
             Virada ao ar livre, com a Ponte Estaiada de moldura. Open bar premium e open food a noite toda, queima de fogos à meia-noite e trilha de Bruninho e Davi, Odds e DJ Will com Live Sax. 31 de dezembro, a partir das 19h.
           </p>
           <p style={{...P,fontSize:'16px'}}>
-            Com o cupom <strong style={{color:'var(--text)'}}>DIRECT20</strong> você garante <strong style={{color:'var(--text)'}}>20% OFF</strong> no ingresso e nas mesas.
+            Com o cupom <strong style={{color:'var(--text)'}}>DIRECT20</strong> você garante <strong style={{color:'var(--text)'}}>20% OFF</strong> no ingresso.
           </p>
         </section>
 
@@ -280,7 +280,7 @@ export default function ViradaEstaiada2027Page() {
         <section id="mesas" style={SECTION}>
           <h2 style={H2}>Mesas para 4 e 6 pessoas</h2>
           <p style={{...P,marginBottom:'24px'}}>
-            Vai em grupo? A Virada Estaiada tem mesas para 4 e 6 pessoas, também com 20% OFF pelo cupom DIRECT20. Escolha a mesa no mesmo checkout do ingresso.
+            Vai em grupo? A Virada Estaiada tem mesas para 4 e 6 pessoas. Escolha a mesa no mesmo checkout do ingresso. O cupom não vale para as mesas.
           </p>
           <ConversionBlock />
         </section>
