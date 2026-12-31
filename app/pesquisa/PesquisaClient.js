@@ -230,7 +230,7 @@ function Obrigado() {
   return (
     <main style={S.wrap}>
       <h1 style={S.h1}>Obrigado por responder! 💜</h1>
-      <p style={S.p}>Sua opinião ajuda a gente a melhorar. Se precisar de algo da Direct, é só falar com nosso time e comentar que respondeu a pesquisa.</p>
+      <p style={S.p}>Sua opinião ajuda a gente a melhorar. Se precisar de algo da Direct, pode contar com a gente.</p>
 
       <div style={S.card}>
         <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 6 }}>Quer contribuir com a Direct?</div>
