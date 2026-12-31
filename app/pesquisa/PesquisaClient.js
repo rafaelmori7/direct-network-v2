@@ -19,11 +19,11 @@ const S = {
   wrap: { maxWidth: 560, margin: '0 auto', padding: '32px 16px 72px' },
   h1: { fontFamily: 'var(--font-display)', fontSize: 'clamp(26px,6vw,36px)', fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.02em', marginBottom: 10 },
   p: { fontSize: 15, color: 'var(--text-muted)', lineHeight: 1.6 },
-  label: { display: 'block', fontSize: 14, fontWeight: 600, margin: '26px 0 10px' },
-  multi: { fontWeight: 400, color: 'var(--text-muted)', fontSize: 13 },
-  area: { width: '100%', minHeight: 110, background: '#1d1d1d', border: '2px solid var(--pink)', borderRadius: 10, color: '#fff', fontSize: 16, padding: '14px', fontFamily: 'inherit', lineHeight: 1.5, resize: 'vertical' },
+  label: { display: 'block', fontSize: 16, fontWeight: 700, color: '#fff', margin: '32px 0 12px', paddingTop: 22, borderTop: '1px solid #2a2a2a' },
+  multi: { whiteSpace: 'nowrap', fontWeight: 400, color: 'var(--text-muted)', fontSize: 13 },
+  area: { width: '100%', minHeight: 110, background: '#262626', border: '2px solid var(--pink)', borderRadius: 10, color: '#fff', fontSize: 16, padding: '14px', fontFamily: 'inherit', lineHeight: 1.5, resize: 'vertical' },
   hint: { fontSize: 12, color: 'var(--text-faint)', marginTop: 6 },
-  input: { width: '100%', background: 'var(--bg2)', border: '1px solid var(--border-hover)', borderRadius: 8, color: '#fff', fontSize: 16, padding: '13px 14px', fontFamily: 'inherit' },
+  input: { width: '100%', background: '#262626', border: '2px solid #6b6b6b', borderRadius: 10, color: '#fff', fontSize: 16, padding: '14px', fontFamily: 'inherit' },
   chips: { display: 'flex', flexWrap: 'wrap', gap: 8 },
   btnPink: { display: 'block', width: '100%', textAlign: 'center', background: 'var(--pink)', color: '#fff', fontWeight: 700, fontSize: 16, padding: 15, borderRadius: 10, border: 0, cursor: 'pointer', textDecoration: 'none' },
   card: { background: 'var(--bg2)', border: '1px solid var(--border-hover)', borderRadius: 14, padding: 22, marginTop: 24 },
@@ -31,9 +31,9 @@ const S = {
 
 function chip(ativo) {
   return {
-    background: ativo ? 'var(--pink)' : 'var(--bg2)',
+    background: ativo ? 'var(--pink)' : '#262626',
     color: '#fff',
-    border: '1px solid ' + (ativo ? 'var(--pink)' : 'var(--border-hover)'),
+    border: '2px solid ' + (ativo ? 'var(--pink)' : '#6b6b6b'),
     borderRadius: 999,
     padding: '10px 16px',
     fontSize: 14,
@@ -145,19 +145,19 @@ export default function PesquisaClient() {
       <input style={S.input} type="tel" value={d.telefone} onChange={(e) => set('telefone')(e.target.value)} inputMode="tel" autoComplete="tel" placeholder="(11) 99999-9999" />
       <div style={S.hint}>Preencha pelo menos um dos dois. Usamos para enviar as novidades e ofertas que combinam com você.</div>
 
-      <label style={S.label}>Quais estilos de música você curte? <span style={S.multi}>(pode escolher mais de um)</span></label>
+      <label style={S.label}>Quais estilos de música você curte? <span style={S.multi}>(uma ou mais)</span></label>
       <Opcoes multi opcoes={ESTILOS} valor={d.estilos} onChange={set('estilos')} />
 
-      <label style={S.label}>Em quais dessas casas você já foi? <span style={S.multi}>(pode escolher mais de uma)</span></label>
+      <label style={S.label}>Em quais dessas casas você já foi? <span style={S.multi}>(uma ou mais)</span></label>
       <Opcoes multi opcoes={CASAS} valor={d.casas} onChange={set('casas')} />
 
       <label style={S.label}>Se você lembrar, qual ou quais festas você foi e mais gostou?</label>
       <textarea style={S.area} placeholder="Escreva aqui o nome das festas…" value={d.festas} onChange={(e) => set('festas')(e.target.value)} />
 
-      <label style={S.label}>Com que frequência você sai?</label>
+      <label style={S.label}>Com que frequência você sai? <span style={S.multi}>(escolha uma)</span></label>
       <Opcoes opcoes={FREQUENCIA} valor={d.frequencia} onChange={set('frequencia')} />
 
-      <label style={S.label}>Quanto você costuma gastar por noite?</label>
+      <label style={S.label}>Quanto você costuma gastar por noite? <span style={S.multi}>(escolha uma)</span></label>
       <Opcoes opcoes={GASTO} valor={d.gasto} onChange={set('gasto')} />
 
       <label style={S.label}>De 0 a 10, quanto você indicaria a Direct para um amigo? *</label>
@@ -175,7 +175,7 @@ export default function PesquisaClient() {
       <label style={S.label}>O que a gente poderia melhorar?</label>
       <textarea style={S.area} placeholder="Escreva aqui…" value={d.melhorar} onChange={(e) => set('melhorar')(e.target.value)} />
 
-      <label style={S.label}>Como prefere receber as novidades? <span style={S.multi}>(pode escolher mais de uma opção)</span></label>
+      <label style={S.label}>Como prefere receber as novidades? <span style={S.multi}>(uma ou mais)</span></label>
       <Opcoes multi opcoes={CANAIS} valor={d.canal} onChange={set('canal')} />
 
       {/* honeypot: invisível para pessoas */}
