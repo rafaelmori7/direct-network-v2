@@ -230,12 +230,12 @@ function Obrigado() {
   return (
     <main style={S.wrap}>
       <h1 style={S.h1}>Obrigado por responder! 💜</h1>
-      <p style={S.p}>Estamos preparando algo especial para você que respondeu e contribuiu para nossa melhoria.</p>
+      <p style={S.p}>Quem respondeu a pesquisa tem prioridade no nosso atendimento. Quando precisar de algo, é só avisar nosso time que você respondeu o formulário.</p>
 
       <div style={S.card}>
         <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 6 }}>Quer contribuir com a Direct?</div>
         <p style={{ ...S.p, fontSize: 14, marginBottom: 16 }}>
-          A Direct é gratuita para você o ano todo. Se ela te ajudou a economizar ou a achar uma festa boa, você pode fazer uma contribuição voluntária de qualquer valor para a gente continuar. É totalmente opcional e não muda nada no seu acesso.
+          A Direct é gratuita para você o ano todo. Se a Direct faz parte dos seus rolês, você pode ajudar a gente a continuar com uma contribuição voluntária de qualquer valor. É totalmente opcional e não muda nada no seu acesso nem na sua prioridade.
         </p>
         <div style={S.chips}>
           {VALORES.map((v) => (
